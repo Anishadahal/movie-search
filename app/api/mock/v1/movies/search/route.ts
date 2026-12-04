@@ -2,9 +2,7 @@ import { problem } from "~/app/mocks/problem";
 import movies from "~/app/mocks/fixtures/movies.json";
 import type { Movie } from "~/types/movie";
 import { NextResponse } from "next/server";
-
-const validNumberRegex = /^\d+$/;
-const PAGE_SIZE = 5;
+import { PAGE_SIZE, VALID_NUMBER_REGEX } from "~/lib/constants";
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -12,17 +10,6 @@ export async function GET(request: Request) {
   const pageNumber = searchParams.get("page") ?? "1";
 
   const page = Number(pageNumber);
-
-  console.log({
-    query,
-    page,
-    isInteger: Number.isInteger(page),
-    isValidPageNumber:
-      validNumberRegex.test(pageNumber) ||
-      !Number.isInteger(page) ||
-      page < 1 ||
-      page > 500,
-  });
 
   //validate search query
   if (!query) {
@@ -35,7 +22,7 @@ export async function GET(request: Request) {
 
   //validate page number
   if (
-    !validNumberRegex.test(pageNumber) ||
+    !VALID_NUMBER_REGEX.test(pageNumber) ||
     !Number.isInteger(page) ||
     page < 1 ||
     page > 500

@@ -1,5 +1,6 @@
 import { SearchBar } from "~/components/SearchBar";
 import { TrendingGrid } from "~/components/TrendingGrid";
+import { Pagination } from "~/components/Pagination";
 import { getTrendingMovies, searchMovies } from "~/lib/api";
 
 // Renders per-request rather than being statically generated at build time,
@@ -9,19 +10,30 @@ export const dynamic = "force-dynamic";
 
 interface HomePageParams {
   searchParams: Promise<{
-    query?: string;
-    page?: string;
+    query?: string | string[];
+    page?: string | string[];
   }>;
 }
 
 export default async function HomePage({ searchParams }: HomePageParams) {
   const params = await searchParams;
 
-  const page = Number(params.page ?? "1");
-  const query = params.query?.trim() ?? "";
+  const query = typeof params.query === "string" ? params.query.trim() : "";
 
-  const movies = query
-    ? (await searchMovies(query, page)).results
+  const requestedPage =
+    typeof params.page === "string" ? Number(params.page) : 1;
+
+  const page =
+    Number.isInteger(requestedPage) &&
+    requestedPage >= 1 &&
+    requestedPage <= 500
+      ? requestedPage
+      : 1;
+
+  const searchResult = query ? await searchMovies(query, page) : null;
+
+  const movies = searchResult
+    ? searchResult.results
     : await getTrendingMovies();
 
   return (
@@ -35,9 +47,24 @@ export default async function HomePage({ searchParams }: HomePageParams) {
 
       <section className="flex flex-col gap-4">
         <h2 className="text-lg font-medium text-foreground">
-          Trending this week
+          {query ? `Search results for "${query}"` : "Trending this week"}
         </h2>
+
+        {searchResult && (
+          <p className="text-sm text-foreground/70">
+            {searchResult.totalResults} results found
+          </p>
+        )}
+
         <TrendingGrid movies={movies} />
+
+        {searchResult && (
+          <Pagination
+            query={query}
+            page={searchResult.page}
+            totalPages={searchResult.totalPages}
+          />
+        )}
       </section>
     </main>
   );

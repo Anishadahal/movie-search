@@ -13,6 +13,17 @@ export async function GET(request: Request) {
 
   const page = Number(pageNumber);
 
+  console.log({
+    query,
+    page,
+    isInteger: Number.isInteger(page),
+    isValidPageNumber:
+      validNumberRegex.test(pageNumber) ||
+      !Number.isInteger(page) ||
+      page < 1 ||
+      page > 500,
+  });
+
   //validate search query
   if (!query) {
     return problem(
@@ -24,7 +35,7 @@ export async function GET(request: Request) {
 
   //validate page number
   if (
-    validNumberRegex.test(pageNumber) ||
+    !validNumberRegex.test(pageNumber) ||
     !Number.isInteger(page) ||
     page < 1 ||
     page > 500
@@ -34,6 +45,22 @@ export async function GET(request: Request) {
       "Invalid Request",
       "The page number should be an integer from 1 to 500.",
     );
+  }
+
+  //simulate backend failure
+  if (query === "error") {
+    return problem(
+      503,
+      "Service unavailable",
+      "The movie service is temporarily unavailable.",
+    );
+  }
+
+  //simulate slow backend response
+  if (query === "slow") {
+    await new Promise<void>((resolve) => {
+      setTimeout(resolve, 3000);
+    });
   }
 
   //search movie fixtures

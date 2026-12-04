@@ -1,15 +1,24 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 export function SearchBar() {
   const [query, setQuery] = useState("");
+  const router = useRouter();
 
-  // TODO(candidate): wire this up to lib/api.ts's searchMovies() and render results
-  // (with pagination) instead of just logging. See lib/api.ts and app/page.tsx.
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    console.log("TODO: search for", query);
+
+    const trimmedQuery = query.trim();
+
+    if (!trimmedQuery) {
+      router.push("/");
+      return;
+    }
+    const params = new URLSearchParams({ query: trimmedQuery, page: "1" });
+
+    router.push(`/?${params.toString()}`);
   }
 
   return (

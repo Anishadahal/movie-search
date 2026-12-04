@@ -1,0 +1,452 @@
+[
+  {
+    "id": 268,
+    "title": "Batman",
+    "overview": "Batman must face his most ruthless nemesis…",
+    "posterPath": "/cij4dd21v2Rk2YtUQbV5kW69WB2.jpg",
+    "backdropPath": "/2va32apQP97gvUxaMnL5wYt4CRB.jpg",
+    "voteAverage": 7.2,
+    "releaseDate": "1989-06-21"
+  },
+  {
+    "id": 100001,
+    "title": "Batman Begins",
+    "overview": "Sample overview for Batman Begins.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 6.7,
+    "releaseDate": null
+  },
+  {
+    "id": 100002,
+    "title": "Batman Returns",
+    "overview": "Sample overview for Batman Returns.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 7.4,
+    "releaseDate": null
+  },
+  {
+    "id": 100003,
+    "title": "Batman Forever",
+    "overview": "Sample overview for Batman Forever.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 8.1,
+    "releaseDate": null
+  },
+  {
+    "id": 100004,
+    "title": "Batman & Robin",
+    "overview": "Sample overview for Batman & Robin.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 8.8,
+    "releaseDate": null
+  },
+  {
+    "id": 100005,
+    "title": "The Batman",
+    "overview": "Sample overview for The Batman.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 6.0,
+    "releaseDate": null
+  },
+  {
+    "id": 100006,
+    "title": "Batman: Mask of the Phantasm",
+    "overview": "Sample overview for Batman: Mask of the Phantasm.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 6.7,
+    "releaseDate": null
+  },
+  {
+    "id": 100007,
+    "title": "Batman: Under the Red Hood",
+    "overview": null,
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 7.4,
+    "releaseDate": null
+  },
+  {
+    "id": 100008,
+    "title": "Batman: Year One",
+    "overview": "Sample overview for Batman: Year One.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 8.1,
+    "releaseDate": null
+  },
+  {
+    "id": 100009,
+    "title": "Batman: The Killing Joke",
+    "overview": "Sample overview for Batman: The Killing Joke.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 8.8,
+    "releaseDate": null
+  },
+  {
+    "id": 100010,
+    "title": "Batman: Gotham by Gaslight",
+    "overview": "Sample overview for Batman: Gotham by Gaslight.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 6.0,
+    "releaseDate": null
+  },
+  {
+    "id": 100011,
+    "title": "Batman: Hush",
+    "overview": "Sample overview for Batman: Hush.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 6.7,
+    "releaseDate": null
+  },
+  {
+    "id": 100012,
+    "title": "Batman: The Long Halloween, Part One",
+    "overview": "Sample overview for Batman: The Long Halloween, Part One.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 7.4,
+    "releaseDate": null
+  },
+  {
+    "id": 100013,
+    "title": "Batman: The Long Halloween, Part Two",
+    "overview": "Sample overview for Batman: The Long Halloween, Part Two.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 8.1,
+    "releaseDate": null
+  },
+  {
+    "id": 100014,
+    "title": "Batman: The Dark Knight Returns, Part 1",
+    "overview": null,
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 8.8,
+    "releaseDate": null
+  },
+  {
+    "id": 100015,
+    "title": "Batman: The Dark Knight Returns, Part 2",
+    "overview": "Sample overview for Batman: The Dark Knight Returns, Part 2.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 6.0,
+    "releaseDate": null
+  },
+  {
+    "id": 100016,
+    "title": "Batman: Bad Blood",
+    "overview": "Sample overview for Batman: Bad Blood.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 6.7,
+    "releaseDate": null
+  },
+  {
+    "id": 100017,
+    "title": "Batman: Assault on Arkham",
+    "overview": "Sample overview for Batman: Assault on Arkham.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 7.4,
+    "releaseDate": null
+  },
+  {
+    "id": 100018,
+    "title": "The LEGO Batman Movie",
+    "overview": "Sample overview for The LEGO Batman Movie.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 8.1,
+    "releaseDate": null
+  },
+  {
+    "id": 100019,
+    "title": "Batman: Return of the Caped Crusaders",
+    "overview": "Sample overview for Batman: Return of the Caped Crusaders.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 8.8,
+    "releaseDate": null
+  },
+  {
+    "id": 100020,
+    "title": "Batman vs. Robin",
+    "overview": "Sample overview for Batman vs. Robin.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 6.0,
+    "releaseDate": null
+  },
+  {
+    "id": 100021,
+    "title": "The Dark Knight",
+    "overview": null,
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 6.7,
+    "releaseDate": null
+  },
+  {
+    "id": 100022,
+    "title": "The Dark Knight Rises",
+    "overview": "Sample overview for The Dark Knight Rises.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 7.4,
+    "releaseDate": null
+  },
+  {
+    "id": 100023,
+    "title": "Inception",
+    "overview": "Sample overview for Inception.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 8.1,
+    "releaseDate": null
+  },
+  {
+    "id": 100024,
+    "title": "Interstellar",
+    "overview": "Sample overview for Interstellar.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 8.8,
+    "releaseDate": null
+  },
+  {
+    "id": 100025,
+    "title": "Dunkirk",
+    "overview": "Sample overview for Dunkirk.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 6.0,
+    "releaseDate": null
+  },
+  {
+    "id": 100026,
+    "title": "Tenet",
+    "overview": "Sample overview for Tenet.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 6.7,
+    "releaseDate": null
+  },
+  {
+    "id": 100027,
+    "title": "Oppenheimer",
+    "overview": "Sample overview for Oppenheimer.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 7.4,
+    "releaseDate": null
+  },
+  {
+    "id": 100028,
+    "title": "Memento",
+    "overview": null,
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 8.1,
+    "releaseDate": null
+  },
+  {
+    "id": 100029,
+    "title": "The Prestige",
+    "overview": "Sample overview for The Prestige.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 8.8,
+    "releaseDate": null
+  },
+  {
+    "id": 100030,
+    "title": "The Matrix",
+    "overview": "Sample overview for The Matrix.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 6.0,
+    "releaseDate": null
+  },
+  {
+    "id": 100031,
+    "title": "The Matrix Reloaded",
+    "overview": "Sample overview for The Matrix Reloaded.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 6.7,
+    "releaseDate": null
+  },
+  {
+    "id": 100032,
+    "title": "The Matrix Revolutions",
+    "overview": "Sample overview for The Matrix Revolutions.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 7.4,
+    "releaseDate": null
+  },
+  {
+    "id": 100033,
+    "title": "The Matrix Resurrections",
+    "overview": "Sample overview for The Matrix Resurrections.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 8.1,
+    "releaseDate": null
+  },
+  {
+    "id": 100034,
+    "title": "Dune",
+    "overview": "Sample overview for Dune.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 8.8,
+    "releaseDate": null
+  },
+  {
+    "id": 100035,
+    "title": "Dune: Part Two",
+    "overview": null,
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 6.0,
+    "releaseDate": null
+  },
+  {
+    "id": 100036,
+    "title": "Arrival",
+    "overview": "Sample overview for Arrival.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 6.7,
+    "releaseDate": null
+  },
+  {
+    "id": 100037,
+    "title": "Blade Runner",
+    "overview": "Sample overview for Blade Runner.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 7.4,
+    "releaseDate": null
+  },
+  {
+    "id": 100038,
+    "title": "Blade Runner 2049",
+    "overview": "Sample overview for Blade Runner 2049.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 8.1,
+    "releaseDate": null
+  },
+  {
+    "id": 100039,
+    "title": "Alien",
+    "overview": "Sample overview for Alien.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 8.8,
+    "releaseDate": null
+  },
+  {
+    "id": 100040,
+    "title": "Aliens",
+    "overview": "Sample overview for Aliens.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 6.0,
+    "releaseDate": null
+  },
+  {
+    "id": 100041,
+    "title": "Gladiator",
+    "overview": "Sample overview for Gladiator.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 6.7,
+    "releaseDate": null
+  },
+  {
+    "id": 100042,
+    "title": "The Shawshank Redemption",
+    "overview": null,
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 7.4,
+    "releaseDate": null
+  },
+  {
+    "id": 100043,
+    "title": "The Godfather",
+    "overview": "Sample overview for The Godfather.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 8.1,
+    "releaseDate": null
+  },
+  {
+    "id": 100044,
+    "title": "The Godfather Part II",
+    "overview": "Sample overview for The Godfather Part II.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 8.8,
+    "releaseDate": null
+  },
+  {
+    "id": 100045,
+    "title": "Pulp Fiction",
+    "overview": "Sample overview for Pulp Fiction.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 6.0,
+    "releaseDate": null
+  },
+  {
+    "id": 100046,
+    "title": "Fight Club",
+    "overview": "Sample overview for Fight Club.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 6.7,
+    "releaseDate": null
+  },
+  {
+    "id": 100047,
+    "title": "Forrest Gump",
+    "overview": "Sample overview for Forrest Gump.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 7.4,
+    "releaseDate": null
+  },
+  {
+    "id": 100048,
+    "title": "Jurassic Park",
+    "overview": "Sample overview for Jurassic Park.",
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 8.1,
+    "releaseDate": null
+  },
+  {
+    "id": 100049,
+    "title": "The Lord of the Rings: The Fellowship of the Ring",
+    "overview": null,
+    "posterPath": null,
+    "backdropPath": null,
+    "voteAverage": 8.8,
+    "releaseDate": null
+  }
+]

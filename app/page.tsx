@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation";
+
 import { SearchBar } from "~/components/SearchBar";
 import { TrendingGrid } from "~/components/TrendingGrid";
 import { Pagination } from "~/components/Pagination";
@@ -32,6 +34,20 @@ export default async function HomePage({ searchParams }: HomePageParams) {
 
   const searchResult = query ? await searchMovies(query, page) : null;
 
+  // Redirect out-of-range pages to the last available page.
+  if (
+    searchResult &&
+    searchResult.totalPages > 0 &&
+    page > searchResult.totalPages
+  ) {
+    const redirectParams = new URLSearchParams({
+      query,
+      page: String(searchResult.totalPages),
+    });
+
+    redirect(`/?${redirectParams.toString()}`);
+  }
+
   const movies = searchResult
     ? searchResult.results
     : await getTrendingMovies();
@@ -42,7 +58,8 @@ export default async function HomePage({ searchParams }: HomePageParams) {
         <h1 className="text-2xl font-semibold text-foreground">
           Movie Search Case
         </h1>
-        <SearchBar />
+
+        <SearchBar key={query} defaultQuery={query} />
       </header>
 
       <section className="flex flex-col gap-4">

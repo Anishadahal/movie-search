@@ -3,11 +3,15 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-export function SearchBar() {
-  const [query, setQuery] = useState("");
+interface SearchBarProps {
+  defaultQuery?: string;
+}
+
+export function SearchBar({ defaultQuery = "" }: SearchBarProps) {
+  const [query, setQuery] = useState(defaultQuery);
   const router = useRouter();
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     const trimmedQuery = query.trim();
@@ -16,7 +20,11 @@ export function SearchBar() {
       router.push("/");
       return;
     }
-    const params = new URLSearchParams({ query: trimmedQuery, page: "1" });
+
+    const params = new URLSearchParams({
+      query: trimmedQuery,
+      page: "1",
+    });
 
     router.push(`/?${params.toString()}`);
   }

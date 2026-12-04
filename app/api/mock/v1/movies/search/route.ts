@@ -1,6 +1,6 @@
 import { problem } from "~/app/mocks/problem";
-import movies from "~/app/mocks/fixtures/movies.json";
-import type { Movie } from "~/types/movie";
+import { movies } from "~/app/mocks/fixtures";
+import type { Movie, MovieSearchResponse } from "~/types/movie";
 import { NextResponse } from "next/server";
 import { PAGE_SIZE, VALID_NUMBER_REGEX } from "~/app/mocks/search";
 
@@ -70,11 +70,12 @@ export async function GET(request: Request) {
   const startIndex = (page - 1) * PAGE_SIZE;
 
   const results = filteredMovies.slice(startIndex, startIndex + PAGE_SIZE);
-  const response = {
+  const response: MovieSearchResponse = {
     page,
     totalPages,
     totalResults,
     results,
   };
+
   return NextResponse.json(response);
 }

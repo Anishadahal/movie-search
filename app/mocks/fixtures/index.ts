@@ -5,7 +5,7 @@ import { generateMovies } from "./generateMovies";
 
 const fixtureConfigs = [
   { titlePrefix: "Batman", count: 30 },
-  { titlePrefix: "Spider-Man", count: 50 },
+  { titlePrefix: "Spiderman", count: 50 },
 ];
 
 let nextId = Math.max(0, ...baseMovies.map((movie) => movie.id)) + 1;

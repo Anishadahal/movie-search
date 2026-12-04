@@ -73,7 +73,10 @@ export default async function HomePage({ searchParams }: HomePageParams) {
           </p>
         )}
 
-        <TrendingGrid movies={movies} />
+        <TrendingGrid
+          movies={movies}
+          emptyMessage={query ? "No movies match that search." : undefined}
+        />
 
         {searchResult && (
           <Pagination

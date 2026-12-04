@@ -2,7 +2,7 @@ import { problem } from "~/app/mocks/problem";
 import movies from "~/app/mocks/fixtures/movies.json";
 import type { Movie } from "~/types/movie";
 import { NextResponse } from "next/server";
-import { PAGE_SIZE, VALID_NUMBER_REGEX } from "~/lib/constants";
+import { PAGE_SIZE, VALID_NUMBER_REGEX } from "~/app/mocks/search";
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);

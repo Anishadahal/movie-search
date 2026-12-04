@@ -41,9 +41,6 @@ export function getTrendingMovies(): Promise<Movie[]> {
   return apiFetch<Movie[]>("/movies/trending", { cache: "no-store" });
 }
 
-// TODO(candidate): add a searchMovies(query, page) function here once the API exposes
-// GET /movies/search — same apiFetch pattern as getTrendingMovies above.
-
 export function searchMovies(
   query: string,
   page = 1,

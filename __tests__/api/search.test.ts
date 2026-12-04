@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { GET } from "~/app/api/mock/v1/movies/search/route";
-import { PAGE_SIZE } from "~/lib/constants";
+import { PAGE_SIZE } from "~/app/mocks/search";
 import type { MovieSearchResponse } from "~/types/movie";
 
 const createRequest = (params: Record<string, string> = {}) => {

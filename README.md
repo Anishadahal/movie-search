@@ -4,7 +4,7 @@
 
 These notes cover setup, the mock API and its trigger values, the rendering strategy, and what was prioritised or skipped.
 The original assignment follows below them, unchanged.
-The reasoning behind the main decisions is in the technical decision document.
+The reasoning behind the main decisions, the assumptions, limitations and AI usage are in [DECISIONS.md](DECISIONS.md).
 
 ### Setup and run
 
@@ -166,6 +166,13 @@ A "Movies / TV shows" choice appears next to the search box.
 Try `gotham` for several pages of TV results, and `/tv/200004` for a detail page with a trailer.
 The same `noresults`, `slow` and `error` triggers work for TV.
 The full list of TV trigger values, and the spec for the backend, are in [docs/TV_API_PROPOSAL.md](docs/TV_API_PROPOSAL.md).
+
+---
+
+## Original assignment (base README)
+
+> **Everything below this line is the original README from the base repo, unchanged.**
+> The submission notes above describe what was built.
 
 ---
 

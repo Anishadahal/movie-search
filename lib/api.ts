@@ -1,6 +1,11 @@
 import "server-only";
 
-import type { Movie, MovieSearchResponse } from "~/types/movie";
+import type {
+  Movie,
+  MovieDetails,
+  MovieSearchResponse,
+  Video,
+} from "~/types/movie";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
@@ -53,4 +58,12 @@ export function searchMovies(
   return apiFetch<MovieSearchResponse>(`/movies/search?${params.toString()}`, {
     cache: "no-store",
   });
+}
+
+export function getMovieDetails(id: number): Promise<MovieDetails> {
+  return apiFetch<MovieDetails>(`/movies/${id}`, { cache: "no-store" });
+}
+
+export function getMovieVideos(id: number): Promise<Video[]> {
+  return apiFetch<Video[]>(`/movies/${id}/videos`, { cache: "no-store" });
 }

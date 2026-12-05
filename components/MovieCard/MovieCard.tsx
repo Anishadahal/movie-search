@@ -1,19 +1,21 @@
 import Image from "next/image";
+import Link from "next/link";
 import { tv } from "tailwind-variants";
 
 import type { Movie } from "~/types/movie";
 
 const card = tv({
   slots: {
-    base: "group overflow-hidden rounded-lg border border-border bg-surface transition-colors hover:bg-surface-hover",
+    base: "group relative overflow-hidden rounded-lg border border-border bg-surface transition-colors hover:bg-surface-hover has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-brand-500",
     posterWrapper: "relative aspect-[2/3] w-full bg-surface",
     body: "flex flex-col gap-1 p-3",
     title: "line-clamp-1 text-sm font-medium text-foreground",
     meta: "flex items-center gap-2 text-xs text-muted",
+    link: "after:absolute after:inset-0 focus-visible:outline-none",
   },
 });
 
-const { base, posterWrapper, body, title, meta } = card();
+const { base, posterWrapper, body, title, meta, link } = card();
 
 export interface MovieCardProps {
   movie: Movie;
@@ -45,7 +47,11 @@ export function MovieCard({ movie }: MovieCardProps) {
         )}
       </div>
       <div className={body()}>
-        <h3 className={title()}>{movie.title}</h3>
+        <h3 className={title()}>
+          <Link href={`/movies/${movie.id}`} className={link()}>
+            {movie.title}
+          </Link>
+        </h3>
         <div className={meta()}>
           {year && <span>{year}</span>}
           <span>

@@ -6,6 +6,7 @@ import type {
   MovieSearchResponse,
   Video,
 } from "~/types/movie";
+import type { TvSearchResponse, TvShowDetails } from "~/types/tv";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
@@ -68,6 +69,27 @@ export function getMovieDetails(id: number): Promise<MovieDetails> {
 
 export function getMovieVideos(id: number): Promise<Video[]> {
   return apiFetch<Video[]>(`/movies/${id}/videos`, {
+    next: { revalidate: 3600 },
+  });
+}
+
+export function searchTv(query: string, page = 1): Promise<TvSearchResponse> {
+  const params = new URLSearchParams({
+    query: query.trim(),
+    page: String(page),
+  });
+
+  return apiFetch<TvSearchResponse>(`/tv/search?${params.toString()}`, {
+    next: { revalidate: 60 },
+  });
+}
+
+export function getTvDetails(id: number): Promise<TvShowDetails> {
+  return apiFetch<TvShowDetails>(`/tv/${id}`, { next: { revalidate: 3600 } });
+}
+
+export function getTvVideos(id: number): Promise<Video[]> {
+  return apiFetch<Video[]>(`/tv/${id}/videos`, {
     next: { revalidate: 3600 },
   });
 }

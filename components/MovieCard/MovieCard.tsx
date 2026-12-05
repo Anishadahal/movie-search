@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { tv } from "tailwind-variants";
 
+import { Rating } from "~/components/Rating";
 import type { Movie } from "~/types/movie";
 
 const card = tv({
@@ -24,8 +25,6 @@ export interface MovieCardProps {
 
 export function MovieCard({ movie, hrefPrefix = "/movies" }: MovieCardProps) {
   const year = movie.releaseDate ? movie.releaseDate.slice(0, 4) : null;
-
-  const rating = movie.voteAverage.toFixed(1);
 
   return (
     <article className={base()}>
@@ -55,10 +54,7 @@ export function MovieCard({ movie, hrefPrefix = "/movies" }: MovieCardProps) {
         </h3>
         <div className={meta()}>
           {year && <span>{year}</span>}
-          <span>
-            <span aria-hidden="true">★ {rating}</span>
-            <span className="sr-only">Rated {rating} out of 10</span>
-          </span>
+          <Rating value={movie.voteAverage} />
         </div>
       </div>
     </article>

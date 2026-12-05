@@ -1,10 +1,6 @@
-import { redirect } from "next/navigation";
-
-import { Pagination } from "~/components/Pagination";
-import { TrendingGrid } from "~/components/TrendingGrid";
 import { searchMovies } from "~/lib/api";
 
-import { ResultsHeading } from "./ResultsHeading";
+import { ResultsSection } from "./ResultsSection";
 
 interface SearchResultsProps {
   query: string;
@@ -12,43 +8,17 @@ interface SearchResultsProps {
 }
 
 export async function SearchResults({ query, page }: SearchResultsProps) {
-  const searchResult = await searchMovies(query, page);
-
-  const { results, totalResults, totalPages } = searchResult;
-
-  if (totalPages > 0 && page > totalPages) {
-    const params = new URLSearchParams({
-      query,
-      page: String(totalPages),
-    });
-
-    redirect(`/?${params.toString()}`);
-  }
-
-  const countText = `${totalResults} ${totalResults === 1 ? "result" : "results"} found`;
+  const { results, totalResults, totalPages } = await searchMovies(query, page);
 
   return (
-    <section className="flex flex-col gap-4">
-      <ResultsHeading label={`Search results for "${query}", ${countText}`}>
-        {`Search results for "${query}"`}
-      </ResultsHeading>
-
-      <p aria-hidden="true" className="text-sm text-muted">
-        {countText}
-      </p>
-
-      <TrendingGrid
-        movies={results}
-        emptyMessage="No movies match that search."
-      />
-
-      {results.length > 0 && (
-        <Pagination
-          query={query}
-          page={searchResult.page}
-          totalPages={totalPages}
-        />
-      )}
-    </section>
+    <ResultsSection
+      query={query}
+      page={page}
+      totalPages={totalPages}
+      totalResults={totalResults}
+      results={results}
+      headingText={`Search results for "${query}"`}
+      emptyMessage="No movies match that search."
+    />
   );
 }

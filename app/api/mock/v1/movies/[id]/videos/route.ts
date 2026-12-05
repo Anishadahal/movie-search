@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 import { movies } from "~/app/mocks/fixtures";
 import { getVideos } from "~/app/mocks/fixtures/videos";
-import { parseMovieId } from "~/app/mocks/movieId";
+import { parseId } from "~/app/mocks/parseId";
 import { problem } from "~/app/mocks/problem";
 import type { Video } from "~/types/movie";
 
@@ -10,7 +10,7 @@ export async function GET(
   _request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  const id = parseMovieId((await params).id);
+  const id = parseId((await params).id);
 
   if (id === null) {
     return problem(

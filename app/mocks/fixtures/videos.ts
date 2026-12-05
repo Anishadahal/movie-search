@@ -1,7 +1,7 @@
 import type { Video } from "~/types/movie";
 import baseMovies from "./movies.json";
 
-const MOCK_TRAILER_KEY = "dgC9Q0uhX70";
+export const MOCK_TRAILER_KEY = "dgC9Q0uhX70";
 const MOCK_TRAILER_KEY_FOR_BASE_MOVIES = "Wb8Tq_HD4E8";
 
 const videosById: Record<number, Video[]> = {

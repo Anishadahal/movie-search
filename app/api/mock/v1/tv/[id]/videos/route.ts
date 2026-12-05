@@ -1,14 +1,14 @@
 import { NextResponse } from "next/server";
 
 import { getTvShowDetails, getTvVideos } from "~/app/mocks/fixtures/tvShows";
-import { parseMovieId } from "~/app/mocks/movieId";
+import { parseId } from "~/app/mocks/parseId";
 import { problem } from "~/app/mocks/problem";
 
 export async function GET(
   _request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  const id = parseMovieId((await params).id);
+  const id = parseId((await params).id);
 
   if (id === null) {
     return problem(

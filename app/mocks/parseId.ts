@@ -1,6 +1,6 @@
 import { VALID_NUMBER_REGEX } from "./search";
 
-export function parseMovieId(rawId: string): number | null {
+export function parseId(rawId: string): number | null {
   if (!VALID_NUMBER_REGEX.test(rawId)) {
     return null;
   }

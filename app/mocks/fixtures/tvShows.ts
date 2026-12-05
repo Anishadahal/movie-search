@@ -1,5 +1,6 @@
 import type { Video } from "~/types/movie";
 import type { TvShow, TvShowDetails } from "~/types/tv";
+import { MOCK_TRAILER_KEY } from "./videos";
 
 const namedShows: TvShowDetails[] = [
   {
@@ -121,8 +122,6 @@ export const tvShows: TvShow[] = allShows.map((show) => ({
 export function getTvShowDetails(id: number): TvShowDetails | undefined {
   return allShows.find((show) => show.id === id);
 }
-
-const MOCK_TRAILER_KEY = "dgC9Q0uhX70";
 
 const namedShowIds = new Set(namedShows.map((show) => show.id));
 

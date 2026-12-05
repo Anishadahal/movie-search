@@ -1,8 +1,4 @@
-import { redirect } from "next/navigation";
-
-import { Pagination } from "~/components/Pagination";
-import { ResultsHeading } from "~/components/SearchResults/ResultsHeading";
-import { TrendingGrid } from "~/components/TrendingGrid";
+import { ResultsSection } from "~/components/SearchResults/ResultsSection";
 import { searchTv } from "~/lib/api";
 import type { Movie } from "~/types/movie";
 import type { TvShow } from "~/types/tv";
@@ -26,46 +22,19 @@ function toCardItem(show: TvShow): Movie {
 }
 
 export async function TvSearchResults({ query, page }: TvSearchResultsProps) {
-  const searchResult = await searchTv(query, page);
-
-  const { results, totalResults, totalPages } = searchResult;
-
-  if (totalPages > 0 && page > totalPages) {
-    const params = new URLSearchParams({
-      query,
-      page: String(totalPages),
-      type: "tv",
-    });
-
-    redirect(`/?${params.toString()}`);
-  }
-
-  const countText = `${totalResults} ${totalResults === 1 ? "result" : "results"} found`;
+  const { results, totalResults, totalPages } = await searchTv(query, page);
 
   return (
-    <section className="flex flex-col gap-4">
-      <ResultsHeading label={`TV results for "${query}", ${countText}`}>
-        {`TV results for "${query}"`}
-      </ResultsHeading>
-
-      <p aria-hidden="true" className="text-sm text-muted">
-        {countText}
-      </p>
-
-      <TrendingGrid
-        movies={results.map(toCardItem)}
-        emptyMessage="No TV shows match that search."
-        hrefPrefix="/tv"
-      />
-
-      {results.length > 0 && (
-        <Pagination
-          query={query}
-          page={searchResult.page}
-          totalPages={totalPages}
-          type="tv"
-        />
-      )}
-    </section>
+    <ResultsSection
+      query={query}
+      page={page}
+      totalPages={totalPages}
+      totalResults={totalResults}
+      results={results.map(toCardItem)}
+      headingText={`TV results for "${query}"`}
+      emptyMessage="No TV shows match that search."
+      hrefPrefix="/tv"
+      type="tv"
+    />
   );
 }

@@ -22,19 +22,24 @@ export interface MovieCardProps {
 export function MovieCard({ movie }: MovieCardProps) {
   const year = movie.releaseDate ? movie.releaseDate.slice(0, 4) : null;
 
+  const rating = movie.voteAverage.toFixed(1);
+
   return (
     <article className={base()}>
       <div className={posterWrapper()}>
         {movie.posterPath ? (
           <Image
             src={`https://image.tmdb.org/t/p/w342${movie.posterPath}`}
-            alt={movie.title}
+            alt=""
             fill
             sizes="(min-width: 1024px) 200px, 45vw"
             className="object-cover"
           />
         ) : (
-          <div className="flex h-full items-center justify-center text-xs text-muted">
+          <div
+            aria-hidden="true"
+            className="flex h-full items-center justify-center text-xs text-muted"
+          >
             No poster
           </div>
         )}
@@ -43,8 +48,9 @@ export function MovieCard({ movie }: MovieCardProps) {
         <h3 className={title()}>{movie.title}</h3>
         <div className={meta()}>
           {year && <span>{year}</span>}
-          <span aria-label={`Rated ${movie.voteAverage.toFixed(1)} out of 10`}>
-            ★ {movie.voteAverage.toFixed(1)}
+          <span>
+            <span aria-hidden="true">★ {rating}</span>
+            <span className="sr-only">Rated {rating} out of 10</span>
           </span>
         </div>
       </div>

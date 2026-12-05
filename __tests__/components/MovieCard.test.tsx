@@ -20,7 +20,28 @@ describe("MovieCard", () => {
     );
 
     expect(screen.getByText("A Trending Movie")).toBeInTheDocument();
-    expect(screen.getByText("★ 8.1")).toBeInTheDocument();
+    expect(screen.getByText("Rated 8.1 out of 10")).toBeInTheDocument();
     expect(screen.getByText("2024")).toBeInTheDocument();
+  });
+
+  it("hides decorative content from screen readers", () => {
+    const { container } = render(
+      <MovieCard
+        movie={{
+          id: 2,
+          title: "A Movie With A Poster",
+          overview: null,
+          posterPath: "/poster.jpg",
+          backdropPath: null,
+          voteAverage: 8.1,
+          releaseDate: null,
+        }}
+      />,
+    );
+
+    expect(container.querySelector("img")).toHaveAttribute("alt", "");
+
+    expect(screen.getByText("★ 8.1")).toHaveAttribute("aria-hidden", "true");
+    expect(screen.getByText("Rated 8.1 out of 10")).toBeInTheDocument();
   });
 });

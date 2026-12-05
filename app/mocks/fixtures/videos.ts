@@ -10,7 +10,7 @@ const videosById: Record<number, Video[]> = {
       key: MOCK_TRAILER_KEY,
       name: "Official Trailer",
       site: "YouTube",
-      type: "Taier",
+      type: "Trailer",
     },
     {
       key: "12345678",
@@ -24,7 +24,7 @@ const videosById: Record<number, Video[]> = {
       key: MOCK_TRAILER_KEY,
       name: "Official Trailer",
       site: "YouTube",
-      type: "Taier",
+      type: "Trailer",
     },
     {
       key: "12345678",

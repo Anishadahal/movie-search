@@ -19,20 +19,6 @@ const videosById: Record<number, Video[]> = {
       type: "BTS",
     },
   ],
-  100049: [
-    {
-      key: MOCK_TRAILER_KEY,
-      name: "Official Trailer",
-      site: "YouTube",
-      type: "Trailer",
-    },
-    {
-      key: "12345678",
-      name: "Behind the Scenes",
-      site: "Vimeo",
-      type: "BTS",
-    },
-  ],
 };
 
 const baseMovieIds = new Set(baseMovies.map((movie) => movie.id));

@@ -10,7 +10,7 @@ const detailsById: Record<number, DetailFields> = {
     tagline: "Have you ever danced with the devil in the pale moonlight?",
     genres: ["Fantasy", "Action", "Crime"],
   },
-  1000049: {
+  100005: {
     runtime: 176,
     tagline: "Unmask the truth.",
     genres: ["Crime", "Mystery", "Thriller"],

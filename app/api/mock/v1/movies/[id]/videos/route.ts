@@ -15,7 +15,7 @@ export async function GET(
   if (id === null) {
     return problem(
       400,
-      "Invalid Request",
+      "Invalid request",
       "The movie id must be a positive integer.",
     );
   }

@@ -29,7 +29,7 @@ export async function searchFixtures<T>({
   if (!query) {
     return problem(
       400,
-      "Invalid Request",
+      "Invalid request",
       "The 'query' parameter is required.",
     );
   }
@@ -43,7 +43,7 @@ export async function searchFixtures<T>({
   ) {
     return problem(
       400,
-      "Invalid Request",
+      "Invalid request",
       "The page number should be an integer from 1 to 500.",
     );
   }

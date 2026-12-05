@@ -1,4 +1,4 @@
-import { VALID_NUMBER_REGEX } from "~/app/mocks/search";
+import { VALID_NUMBER_REGEX } from "~/lib/constants";
 import type { Video } from "~/types/movie";
 
 export function parseMovieId(rawId: string): number | null {

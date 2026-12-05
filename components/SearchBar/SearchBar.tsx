@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 interface SearchBarProps {
   defaultQuery?: string;
@@ -11,7 +11,15 @@ export function SearchBar({ defaultQuery = "" }: SearchBarProps) {
   const [query, setQuery] = useState(defaultQuery);
 
   const inputId = useId();
+  const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
+
+  useEffect(() => {
+    // Restore focus to searchbox after remount on clear.
+    if (!defaultQuery && document.activeElement === document.body) {
+      inputRef.current?.focus();
+    }
+  }, [defaultQuery]);
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -43,6 +51,7 @@ export function SearchBar({ defaultQuery = "" }: SearchBarProps) {
       </label>
 
       <input
+        ref={inputRef}
         id={inputId}
         type="search"
         name="query"

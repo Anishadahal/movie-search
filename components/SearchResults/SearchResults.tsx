@@ -4,6 +4,8 @@ import { Pagination } from "~/components/Pagination";
 import { TrendingGrid } from "~/components/TrendingGrid";
 import { searchMovies } from "~/lib/api";
 
+import { ResultsHeading } from "./ResultsHeading";
+
 interface SearchResultsProps {
   query: string;
   page: number;
@@ -23,20 +25,16 @@ export async function SearchResults({ query, page }: SearchResultsProps) {
     redirect(`/?${params.toString()}`);
   }
 
-  return (
-    <section
-      aria-labelledby="search-results-heading"
-      className="flex flex-col gap-4"
-    >
-      <h2
-        id="search-results-heading"
-        className="text-lg font-medium text-foreground"
-      >
-        Search results for &quot;{query}&quot;
-      </h2>
+  const countText = `${totalResults} ${totalResults === 1 ? "result" : "results"} found`;
 
-      <p role="status" className="text-sm text-muted">
-        {totalResults} {totalResults === 1 ? "result" : "results"} found
+  return (
+    <section className="flex flex-col gap-4">
+      <ResultsHeading label={`Search results for "${query}", ${countText}`}>
+        {`Search results for "${query}"`}
+      </ResultsHeading>
+
+      <p aria-hidden="true" className="text-sm text-muted">
+        {countText}
       </p>
 
       <TrendingGrid

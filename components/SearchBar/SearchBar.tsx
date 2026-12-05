@@ -67,7 +67,7 @@ export function SearchBar({
             id={typeId}
             value={type}
             onChange={(event) => setType(event.target.value as SearchType)}
-            className="shrink-0 rounded-md border border-border bg-surface px-2 py-2 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+            className="mr-1 shrink-0 rounded-md border border-border bg-surface px-2 py-2 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
           >
             <option value="movie">Movies</option>
             <option value="tv">TV shows</option>

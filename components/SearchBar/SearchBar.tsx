@@ -3,14 +3,24 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 
+import { TV_PROTOTYPE_ENABLED } from "~/lib/constants";
+
+export type SearchType = "movie" | "tv";
+
 interface SearchBarProps {
   defaultQuery?: string;
+  defaultType?: SearchType;
 }
 
-export function SearchBar({ defaultQuery = "" }: SearchBarProps) {
+export function SearchBar({
+  defaultQuery = "",
+  defaultType = "movie",
+}: SearchBarProps) {
   const [query, setQuery] = useState(defaultQuery);
+  const [type, setType] = useState<SearchType>(defaultType);
 
   const inputId = useId();
+  const typeId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
 
@@ -34,6 +44,7 @@ export function SearchBar({ defaultQuery = "" }: SearchBarProps) {
     const params = new URLSearchParams({
       query: trimmedQuery,
       page: "1",
+      ...(type === "tv" && { type }),
     });
 
     router.push(`/?${params.toString()}`);
@@ -46,8 +57,26 @@ export function SearchBar({ defaultQuery = "" }: SearchBarProps) {
       onSubmit={handleSubmit}
       className="flex w-full max-w-md gap-2"
     >
+      {TV_PROTOTYPE_ENABLED && (
+        <>
+          <label htmlFor={typeId} className="sr-only">
+            Search in
+          </label>
+
+          <select
+            id={typeId}
+            value={type}
+            onChange={(event) => setType(event.target.value as SearchType)}
+            className="shrink-0 rounded-md border border-border bg-surface px-2 py-2 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+          >
+            <option value="movie">Movies</option>
+            <option value="tv">TV shows</option>
+          </select>
+        </>
+      )}
+
       <label htmlFor={inputId} className="sr-only">
-        Search for a movie
+        {type === "tv" ? "Search for a TV show" : "Search for a movie"}
       </label>
 
       <input
@@ -57,7 +86,9 @@ export function SearchBar({ defaultQuery = "" }: SearchBarProps) {
         name="query"
         value={query}
         onChange={(event) => setQuery(event.target.value)}
-        placeholder="Search for a movie…"
+        placeholder={
+          type === "tv" ? "Search for a TV show…" : "Search for a movie…"
+        }
         className="w-full min-w-0 rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
       />
 

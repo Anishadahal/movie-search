@@ -19,9 +19,10 @@ const { base, posterWrapper, body, title, meta, link } = card();
 
 export interface MovieCardProps {
   movie: Movie;
+  hrefPrefix?: string;
 }
 
-export function MovieCard({ movie }: MovieCardProps) {
+export function MovieCard({ movie, hrefPrefix = "/movies" }: MovieCardProps) {
   const year = movie.releaseDate ? movie.releaseDate.slice(0, 4) : null;
 
   const rating = movie.voteAverage.toFixed(1);
@@ -48,7 +49,7 @@ export function MovieCard({ movie }: MovieCardProps) {
       </div>
       <div className={body()}>
         <h3 className={title()}>
-          <Link href={`/movies/${movie.id}`} className={link()}>
+          <Link href={`${hrefPrefix}/${movie.id}`} className={link()}>
             {movie.title}
           </Link>
         </h3>

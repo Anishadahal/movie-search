@@ -4,9 +4,10 @@ interface PaginationProps {
   query: string;
   page: number;
   totalPages: number;
+  type?: "tv";
 }
 
-export function Pagination({ query, page, totalPages }: PaginationProps) {
+export function Pagination({ query, page, totalPages, type }: PaginationProps) {
   if (totalPages <= 1) {
     return null;
   }
@@ -15,6 +16,7 @@ export function Pagination({ query, page, totalPages }: PaginationProps) {
     const params = new URLSearchParams({
       query,
       page: String(targetPage),
+      ...(type && { type }),
     });
 
     return `/?${params.toString()}`;

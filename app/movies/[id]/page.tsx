@@ -25,6 +25,25 @@ async function loadMovie(id: number | null) {
   }
 }
 
+// The videos request runs at the same time as the details request. For an
+// unknown id both return 404, so a 404 here is ignored and loadMovie shows the
+// not-found page.
+async function loadVideos(id: number | null) {
+  if (id === null) {
+    return [];
+  }
+
+  try {
+    return await getMovieVideos(id);
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) {
+      return [];
+    }
+
+    throw error;
+  }
+}
+
 export async function generateMetadata({
   params,
 }: MoviePageProps): Promise<Metadata> {
@@ -36,10 +55,7 @@ export async function generateMetadata({
 export default async function MoviePage({ params }: MoviePageProps) {
   const id = parseMovieId((await params).id);
 
-  const [movie, videos] = await Promise.all([
-    loadMovie(id),
-    id === null ? [] : getMovieVideos(id),
-  ]);
+  const [movie, videos] = await Promise.all([loadMovie(id), loadVideos(id)]);
 
   const year = movie.releaseDate?.slice(0, 4) ?? null;
   const runtime = formatRuntime(movie.runtime);

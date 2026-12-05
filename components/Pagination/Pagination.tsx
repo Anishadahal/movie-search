@@ -23,7 +23,7 @@ export function Pagination({ query, page, totalPages }: PaginationProps) {
   const linkClass =
     "rounded-md border px-4 py-2 text-sm font-medium " +
     "transition-colors hover:bg-foreground/10 " +
-    "focus-visible:outline-2 focus-visible:outline-offset-2";
+    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500";
 
   return (
     <nav

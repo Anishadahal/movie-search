@@ -5,11 +5,6 @@ import { SearchBar } from "~/components/SearchBar";
 import { SearchResults } from "~/components/SearchResults";
 import { TrendingResults } from "~/components/TrendingResults";
 
-// Renders per-request rather than being statically generated at build time,
-// since this page depends on the .NET API being reachable — which it isn't
-// during `next build` in CI.
-export const dynamic = "force-dynamic";
-
 interface HomePageParams {
   searchParams: Promise<{
     query?: string | string[];

@@ -56,14 +56,18 @@ export function searchMovies(
   });
 
   return apiFetch<MovieSearchResponse>(`/movies/search?${params.toString()}`, {
-    cache: "no-store",
+    next: { revalidate: 60 },
   });
 }
 
 export function getMovieDetails(id: number): Promise<MovieDetails> {
-  return apiFetch<MovieDetails>(`/movies/${id}`, { cache: "no-store" });
+  return apiFetch<MovieDetails>(`/movies/${id}`, {
+    next: { revalidate: 3600 },
+  });
 }
 
 export function getMovieVideos(id: number): Promise<Video[]> {
-  return apiFetch<Video[]>(`/movies/${id}/videos`, { cache: "no-store" });
+  return apiFetch<Video[]>(`/movies/${id}/videos`, {
+    next: { revalidate: 3600 },
+  });
 }

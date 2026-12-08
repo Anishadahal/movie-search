@@ -1,8 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
-
+import { useEffect, useId, useRef, useState, useTransition } from "react";
+import { cn } from "~/lib/cn";
 import { TV_PROTOTYPE_ENABLED } from "~/lib/constants";
 
 export type SearchType = "movie" | "tv";
@@ -18,11 +18,18 @@ export function SearchBar({
 }: SearchBarProps) {
   const [query, setQuery] = useState(defaultQuery);
   const [type, setType] = useState<SearchType>(defaultType);
+  const [isTransitioning, startTransition] = useTransition();
 
   const inputId = useId();
   const typeId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
+
+  const navigate = (url: string) => {
+    startTransition(() => {
+      router.push(url);
+    });
+  };
 
   useEffect(() => {
     // Restore focus to searchbox after remount on clear.
@@ -31,13 +38,25 @@ export function SearchBar({
     }
   }, [defaultQuery]);
 
+  function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
+    const value = event.target.value;
+
+    setQuery(value);
+
+    if (!value && defaultQuery) {
+      navigate("/");
+    }
+  }
+
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    if (isTransitioning) return;
 
     const trimmedQuery = query.trim();
 
     if (!trimmedQuery) {
-      router.push("/");
+      navigate("/");
       return;
     }
 
@@ -47,7 +66,7 @@ export function SearchBar({
       ...(type === "tv" && { type }),
     });
 
-    router.push(`/?${params.toString()}`);
+    navigate(`/?${params.toString()}`);
   }
 
   return (
@@ -55,7 +74,11 @@ export function SearchBar({
       role="search"
       aria-label="Movie search"
       onSubmit={handleSubmit}
-      className="flex w-full max-w-md gap-2"
+      aria-busy={isTransitioning}
+      className={cn(
+        "flex w-full max-w-md gap-2 transition-opacity",
+        isTransitioning && "opacity-60",
+      )}
     >
       {TV_PROTOTYPE_ENABLED && (
         <>
@@ -85,7 +108,8 @@ export function SearchBar({
         type="search"
         name="query"
         value={query}
-        onChange={(event) => setQuery(event.target.value)}
+        readOnly={isTransitioning}
+        onChange={handleChange}
         placeholder={
           type === "tv" ? "Search for a TV show…" : "Search for a movie…"
         }
@@ -98,6 +122,10 @@ export function SearchBar({
       >
         Search
       </button>
+
+      <p role="status" className="sr-only">
+        {isTransitioning ? "Loading results..." : ""}
+      </p>
     </form>
   );
 }

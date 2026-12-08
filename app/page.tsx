@@ -34,7 +34,7 @@ export default async function HomePage({ searchParams }: HomePageParams) {
   const type = TV_PROTOTYPE_ENABLED && params.type === "tv" ? "tv" : "movie";
 
   return (
-    <main className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10">
+    <main className="group mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10">
       <header className="flex flex-col gap-4">
         <h1 className="text-2xl font-semibold text-foreground">
           Movie Search Case
@@ -47,22 +47,24 @@ export default async function HomePage({ searchParams }: HomePageParams) {
         />
       </header>
 
-      {query ? (
-        <Suspense
-          key={`${type}-${query}-${page}`}
-          fallback={<MovieGridSkeleton />}
-        >
-          {type === "tv" ? (
-            <TvSearchResults query={query} page={page} />
-          ) : (
-            <SearchResults query={query} page={page} />
-          )}
-        </Suspense>
-      ) : (
-        <Suspense fallback={<MovieGridSkeleton />}>
-          <TrendingResults />
-        </Suspense>
-      )}
+      <div className="transition-opacity group-has-[form[aria-busy=true]]:opacity-40">
+        {query ? (
+          <Suspense
+            key={`${type}-${query}-${page}`}
+            fallback={<MovieGridSkeleton />}
+          >
+            {type === "tv" ? (
+              <TvSearchResults query={query} page={page} />
+            ) : (
+              <SearchResults query={query} page={page} />
+            )}
+          </Suspense>
+        ) : (
+          <Suspense fallback={<MovieGridSkeleton />}>
+            <TrendingResults />
+          </Suspense>
+        )}
+      </div>
     </main>
   );
 }

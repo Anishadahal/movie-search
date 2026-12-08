@@ -98,7 +98,7 @@ How these show in the UI:
 Search results are cached for 60 seconds, so searching `slow` again within a minute is instant. To see the skeleton again, wait a minute or restart `pnpm dev`.
 - `error` shows the error page. "Try again" fetches the data again from the server.
 - `noresults` shows "No movies match that search."
-- **The** `400` **cases** are reachable through the API directly. The app never sends them: an empty search returns to the trending list, and a `page` outside 1–500 in the URL is treated as page 1.
+- **The** `400` **cases** are reachable through the API directly. The app never sends them: an empty search returns to the trending list, and a `page` outside 1–500 in the URL (for example `page=0` or `page=abc`) redirects to page 1.
 A page above the last page (for example `/?query=batman&page=9`) moves to the last page.
 - `/movies/999999` and `/movies/abc` show the "Movie not found" page.
 

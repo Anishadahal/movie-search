@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
 import { MovieGridSkeleton } from "~/components/MovieGridSkeleton";
@@ -32,6 +33,18 @@ export default async function HomePage({ searchParams }: HomePageParams) {
 
   // TV search is a prototype behind a feature flag (docs/TV_API_PROPOSAL.md).
   const type = TV_PROTOTYPE_ENABLED && params.type === "tv" ? "tv" : "movie";
+
+  // An invalid page in the URL (0, abc, above 500) shows page 1, so the URL is
+  // corrected to match what is on screen.
+  if (query && params.page !== undefined && params.page !== String(page)) {
+    const redirectParams = new URLSearchParams({
+      query,
+      page: String(page),
+      ...(type === "tv" && { type }),
+    });
+
+    redirect(`/?${redirectParams.toString()}`);
+  }
 
   return (
     <main className="group mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10">

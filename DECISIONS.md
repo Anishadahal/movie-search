@@ -28,7 +28,7 @@ After each step I ran `pnpm lint`, `pnpm typecheck` and `pnpm test`, and checked
 
 - **Why:** search results can be shared, bookmarked and refreshed, and the Back button works without extra code. The page can read everything it needs on the server.
 - **Trade-off:** every search or page change is a navigation. That is fine here, because the server renders the results anyway.
-- **Details:** a `page` outside 1–500 in the URL is treated as page 1. A page above the last page redirects to the last page.
+- **Details:** a `page` outside 1–500 in the URL (for example `page=0` or `page=abc`) redirects to page 1, so the URL always matches the page shown. A page above the last page redirects to the last page.
 - **Clearing** the search box (×, Esc or deleting the text) updates the URL straight away and shows the trending list, without pressing Search.
 - **While the next page loads,** the search form is locked and the results are dimmed, so the click shows at once and nothing typed is lost on a slow network.
 

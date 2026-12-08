@@ -23,6 +23,22 @@ export function pickTrailer(videos: Video[]): Video | null {
 }
 
 // Format runtime in minutes, e.g. 126 => 2h 6m
+// The runtime as screen readers should say it, e.g. "2 hours 6 minutes".
+export function formatRuntimeSpoken(minutes: number | null): string | null {
+  if (minutes === null || minutes <= 0) {
+    return null;
+  }
+
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  const parts = [
+    hours > 0 && `${hours} ${hours === 1 ? "hour" : "hours"}`,
+    rest > 0 && `${rest} ${rest === 1 ? "minute" : "minutes"}`,
+  ];
+
+  return parts.filter(Boolean).join(" ");
+}
+
 export function formatRuntime(minutes: number | null): string | null {
   if (minutes === null || minutes <= 0) {
     return null;

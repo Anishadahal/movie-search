@@ -113,7 +113,7 @@ Most of the app is server-rendered. Only the parts that need the browser are cli
 
 **Server components:**
 
-- `app/page.tsx` reads `query` and `page` from the URL and renders either the search results or the trending list.
+- `app/page.tsx` reads `query`, `page` and (for the TV prototype) `type` from the URL and renders either the search results or the trending list.
 - `SearchResults`, `TrendingResults` and the detail pages (`app/movies/[id]`) fetch on the server through `lib/api.ts`, which is `server-only`.
 - `Pagination` is plain links, so it needs no client code.
 
@@ -154,6 +154,8 @@ The page still renders on each request, because it reads the URL's search parame
 - "Back to movies" on the detail page returns to the search results, with the same query, page and scroll position.
 - The loading skeletons have `role="status"` with a "Loading…" text for screen readers.
 - The trailer iframe has a title, for example "Batman: Official Trailer".
+- Detail, not-found and error pages have their own page titles, for example "Batman | Movie Search Case" and "Movie not found | Movie Search Case".
+- The runtime is read as "2 hours 6 minutes", not "2h 6m".
 
 Focus handling was tested manually with the keyboard and VoiceOver.
 

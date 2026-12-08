@@ -8,7 +8,7 @@ import type { Video } from "~/types/movie";
 interface MediaDetailsProps {
   title: string;
   tagline: string | null;
-  meta: { label: string; value: string | null }[]; // Short facts shown before the rating
+  meta: { label: string; value: string | null; spokenValue?: string | null }[];
   voteAverage: number;
   genres: string[];
   overview: string | null;
@@ -71,11 +71,18 @@ export function MediaDetails({
 
           <dl className="flex flex-wrap items-center gap-3 text-sm text-muted">
             {meta.map(
-              ({ label, value }) =>
+              ({ label, value, spokenValue }) =>
                 value && (
                   <div key={label}>
                     <dt className="sr-only">{label}</dt>
-                    <dd>{value}</dd>
+                    {spokenValue ? (
+                      <dd>
+                        <span aria-hidden="true">{value}</span>
+                        <span className="sr-only">{spokenValue}</span>
+                      </dd>
+                    ) : (
+                      <dd>{value}</dd>
+                    )}
                   </div>
                 ),
             )}

@@ -5,6 +5,7 @@ import { loadOrNotFound, loadVideos } from "~/lib/loadDetails";
 import {
   RELEASE_YEAR_LABEL,
   formatRuntime,
+  formatRuntimeSpoken,
   parseId,
   pickTrailer,
 } from "~/lib/media";
@@ -39,7 +40,11 @@ export default async function MoviePage({ params }: MoviePageProps) {
           label: RELEASE_YEAR_LABEL,
           value: movie.releaseDate?.slice(0, 4) ?? null,
         },
-        { label: "Runtime", value: formatRuntime(movie.runtime) },
+        {
+          label: "Runtime",
+          value: formatRuntime(movie.runtime),
+          spokenValue: formatRuntimeSpoken(movie.runtime),
+        },
       ]}
       voteAverage={movie.voteAverage}
       genres={movie.genres}

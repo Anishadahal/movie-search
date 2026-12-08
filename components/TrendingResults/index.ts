@@ -1,0 +1,1 @@
+export { TrendingResults } from "./TrendingResults";

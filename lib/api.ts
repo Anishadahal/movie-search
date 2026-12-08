@@ -1,6 +1,12 @@
 import "server-only";
 
-import type { Movie } from "~/types/movie";
+import type {
+  Movie,
+  MovieDetails,
+  MovieSearchResponse,
+  Video,
+} from "~/types/movie";
+import type { TvSearchResponse, TvShow, TvShowDetails } from "~/types/tv";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
@@ -41,5 +47,54 @@ export function getTrendingMovies(): Promise<Movie[]> {
   return apiFetch<Movie[]>("/movies/trending", { cache: "no-store" });
 }
 
-// TODO(candidate): add a searchMovies(query, page) function here once the API exposes
-// GET /movies/search — same apiFetch pattern as getTrendingMovies above.
+export function searchMovies(
+  query: string,
+  page = 1,
+): Promise<MovieSearchResponse> {
+  const params = new URLSearchParams({
+    query: query.trim(),
+    page: String(page),
+  });
+
+  return apiFetch<MovieSearchResponse>(`/movies/search?${params.toString()}`, {
+    next: { revalidate: 60 },
+  });
+}
+
+export function getMovieDetails(id: number): Promise<MovieDetails> {
+  return apiFetch<MovieDetails>(`/movies/${id}`, {
+    next: { revalidate: 3600 },
+  });
+}
+
+export function getMovieVideos(id: number): Promise<Video[]> {
+  return apiFetch<Video[]>(`/movies/${id}/videos`, {
+    next: { revalidate: 3600 },
+  });
+}
+
+/** Trending TV shows (prototype; see docs/TV_API_PROPOSAL.md). */
+export function getTrendingTvShows(): Promise<TvShow[]> {
+  return apiFetch<TvShow[]>("/tv/trending", { cache: "no-store" });
+}
+
+export function searchTv(query: string, page = 1): Promise<TvSearchResponse> {
+  const params = new URLSearchParams({
+    query: query.trim(),
+    page: String(page),
+  });
+
+  return apiFetch<TvSearchResponse>(`/tv/search?${params.toString()}`, {
+    next: { revalidate: 60 },
+  });
+}
+
+export function getTvDetails(id: number): Promise<TvShowDetails> {
+  return apiFetch<TvShowDetails>(`/tv/${id}`, { next: { revalidate: 3600 } });
+}
+
+export function getTvVideos(id: number): Promise<Video[]> {
+  return apiFetch<Video[]>(`/tv/${id}/videos`, {
+    next: { revalidate: 3600 },
+  });
+}

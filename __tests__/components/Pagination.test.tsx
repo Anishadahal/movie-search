@@ -28,14 +28,14 @@ describe("Pagination", () => {
     render(<Pagination {...defaultProps} />);
 
     expect(
-      screen.queryByRole("link", { name: "Previous" }),
+      screen.queryByRole("link", { name: "Previous page" }),
     ).not.toBeInTheDocument();
   });
 
   it("should render the correct Next link", () => {
     render(<Pagination {...defaultProps} />);
 
-    expect(screen.getByRole("link", { name: "Next" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Next page" })).toHaveAttribute(
       "href",
       "/?query=batman&page=2",
     );
@@ -44,12 +44,12 @@ describe("Pagination", () => {
   it("should render both links on an intermediate page", () => {
     render(<Pagination {...defaultProps} page={3} />);
 
-    expect(screen.getByRole("link", { name: "Previous" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Previous page" })).toHaveAttribute(
       "href",
       "/?query=batman&page=2",
     );
 
-    expect(screen.getByRole("link", { name: "Next" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Next page" })).toHaveAttribute(
       "href",
       "/?query=batman&page=4",
     );
@@ -59,14 +59,14 @@ describe("Pagination", () => {
     render(<Pagination {...defaultProps} page={5} />);
 
     expect(
-      screen.queryByRole("link", { name: "Next" }),
+      screen.queryByRole("link", { name: "Next page" }),
     ).not.toBeInTheDocument();
   });
 
   it("should encode special characters in the query", () => {
     render(<Pagination {...defaultProps} query="Batman & Robin" />);
 
-    expect(screen.getByRole("link", { name: "Next" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Next page" })).toHaveAttribute(
       "href",
       "/?query=Batman+%26+Robin&page=2",
     );

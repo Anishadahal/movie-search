@@ -122,7 +122,8 @@ Why: the HTML arrives with the content already in it, API calls stay on the serv
 **Client components (**`"use client"`**):**
 
 - `SearchBar`: it holds the input value and navigates with the router.
-- `ResultsHeading`: it moves keyboard focus to the results heading after a search or page change.
+- `FocusHeading`: it moves keyboard focus to the new heading after a search, a page change, opening a movie, an error or a not-found page.
+- `BackLink`: the detail page's back link goes back to the search results, or home if the page was opened directly.
 - `app/error.tsx`: Next.js requires error boundaries to be client components.
 
 **Loading and errors.** These work the same way as the trending section:
@@ -146,9 +147,11 @@ The page still renders on each request, because it reads the URL's search parame
 ### Accessibility
 
 - The search form has `role="search"` and a label. The search input is `type="search"`, so Esc clears it.
-- After a search or a page change, keyboard focus moves to the results heading. Screen readers then announce the query and the number of results.
+- After a search, a page change, opening a movie, an error or a not-found page, keyboard focus moves to the new heading. Screen readers then announce it, for example the query and the number of results. Focus only moves after the user has clicked or pressed a key, never on a fresh page load.
 - All links and buttons have a visible focus ring.
-- Posters are decorative (`alt=""`), and the rating is read as "Rated 7.2 out of 10" instead of "star 7.2".
+- Posters are read as "Poster for Batman", or "No poster available for Batman" when there is none.
+- Cards and detail pages use the same wording: a card link is read as "Batman, Release year 1989, Rating 7.2 out of 10" instead of "star 7.2".
+- "Back to movies" on the detail page returns to the search results, with the same query, page and scroll position.
 - The loading skeletons have `role="status"` with a "Loading…" text for screen readers.
 - The trailer iframe has a title, for example "Batman: Official Trailer".
 

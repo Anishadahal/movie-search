@@ -20,11 +20,11 @@ describe("MovieCard", () => {
     );
 
     expect(screen.getByText("A Trending Movie")).toBeInTheDocument();
-    expect(screen.getByText("Rated 8.1 out of 10")).toBeInTheDocument();
+    expect(screen.getByText("8.1 out of 10")).toBeInTheDocument();
     expect(screen.getByText("2024")).toBeInTheDocument();
   });
 
-  it("hides decorative content from screen readers", () => {
+  it("describes the poster and hides the star from screen readers", () => {
     const { container } = render(
       <MovieCard
         movie={{
@@ -39,9 +39,12 @@ describe("MovieCard", () => {
       />,
     );
 
-    expect(container.querySelector("img")).toHaveAttribute("alt", "");
+    expect(container.querySelector("img")).toHaveAttribute(
+      "alt",
+      "Poster for A Movie With A Poster",
+    );
 
     expect(screen.getByText("★ 8.1")).toHaveAttribute("aria-hidden", "true");
-    expect(screen.getByText("Rated 8.1 out of 10")).toBeInTheDocument();
+    expect(screen.getByText("8.1 out of 10")).toBeInTheDocument();
   });
 });

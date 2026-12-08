@@ -162,7 +162,7 @@ To try it, add this to `.env.local` and restart `pnpm dev`:
 NEXT_PUBLIC_ENABLE_TV_PROTOTYPE=true
 ```
 
-A "Movies / TV shows" choice appears next to the search box.
+A "Movies / TV shows" choice appears next to the search box. With "TV shows" chosen and an empty search box, the home page shows trending TV shows.
 Try `gotham` for several pages of TV results, and `/tv/200004` for a detail page with a trailer.
 The same `noresults`, `slow` and `error` triggers work for TV.
 The full list of TV trigger values, and the spec for the backend, are in [docs/TV_API_PROPOSAL.md](docs/TV_API_PROPOSAL.md).

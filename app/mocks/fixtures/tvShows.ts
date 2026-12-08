@@ -119,6 +119,9 @@ export const tvShows: TvShow[] = allShows.map((show) => ({
   firstAirDate: show.firstAirDate,
 }));
 
+// The named shows stand in for this week's trending TV.
+export const trendingTvShows: TvShow[] = tvShows.slice(0, namedShows.length);
+
 export function getTvShowDetails(id: number): TvShowDetails | undefined {
   return allShows.find((show) => show.id === id);
 }

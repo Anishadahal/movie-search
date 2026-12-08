@@ -6,7 +6,7 @@ import type {
   MovieSearchResponse,
   Video,
 } from "~/types/movie";
-import type { TvSearchResponse, TvShowDetails } from "~/types/tv";
+import type { TvSearchResponse, TvShow, TvShowDetails } from "~/types/tv";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
@@ -71,6 +71,11 @@ export function getMovieVideos(id: number): Promise<Video[]> {
   return apiFetch<Video[]>(`/movies/${id}/videos`, {
     next: { revalidate: 3600 },
   });
+}
+
+/** Trending TV shows (prototype; see docs/TV_API_PROPOSAL.md). */
+export function getTrendingTvShows(): Promise<TvShow[]> {
+  return apiFetch<TvShow[]>("/tv/trending", { cache: "no-store" });
 }
 
 export function searchTv(query: string, page = 1): Promise<TvSearchResponse> {

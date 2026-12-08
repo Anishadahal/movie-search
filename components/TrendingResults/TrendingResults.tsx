@@ -1,8 +1,18 @@
 import { TrendingGrid } from "~/components/TrendingGrid";
-import { getTrendingMovies } from "~/lib/api";
+import { getTrendingMovies, getTrendingTvShows } from "~/lib/api";
+import { FIRST_AIRED_LABEL, tvShowToCardItem } from "~/lib/media";
 
-export async function TrendingResults() {
-  const movies = await getTrendingMovies();
+interface TrendingResultsProps {
+  type?: "movie" | "tv";
+}
+
+export async function TrendingResults({
+  type = "movie",
+}: TrendingResultsProps) {
+  const isTv = type === "tv";
+  const items = isTv
+    ? (await getTrendingTvShows()).map(tvShowToCardItem)
+    : await getTrendingMovies();
 
   return (
     <section
@@ -13,10 +23,19 @@ export async function TrendingResults() {
         id="trending-results-heading"
         className="text-lg font-medium text-foreground"
       >
-        Trending this week
+        {isTv ? "Trending TV shows this week" : "Trending this week"}
       </h2>
 
-      <TrendingGrid movies={movies} />
+      {isTv ? (
+        <TrendingGrid
+          movies={items}
+          emptyMessage="No trending TV shows right now."
+          hrefPrefix="/tv"
+          yearLabel={FIRST_AIRED_LABEL}
+        />
+      ) : (
+        <TrendingGrid movies={items} />
+      )}
     </section>
   );
 }

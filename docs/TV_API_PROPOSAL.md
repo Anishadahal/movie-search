@@ -4,7 +4,7 @@
 | ------------ | -------------------------------------------------------- |
 | **Status**   | Proposed. Not part of the agreed API contract yet.       |
 | **Frontend** | Prototype built, behind a feature flag (off by default). |
-| **Mock API** | All three endpoints are available in the frontend mock.  |
+| **Mock API** | All four endpoints are available in the frontend mock.   |
 | **Backend**  | Not started.                                             |
 
 ## 1. Background
@@ -27,17 +27,19 @@ When the backend ships these endpoints, the frontend only has to switch the flag
 2. Restart `pnpm dev`. `NEXT_PUBLIC_` values are only read when the server starts.
 3. A **Movies / TV shows** choice appears next to the search box.
 
-| What           | Where                                                                           |
-| -------------- | ------------------------------------------------------------------------------- |
-| TV search      | Choose "TV shows" and search, or open `/?query=gotham&page=1&type=tv`           |
-| TV detail page | `/tv/{id}`, for example `/tv/200004`                                            |
-| Mock endpoints | `/api/mock/v1/tv/search`, `/api/mock/v1/tv/{id}`, `/api/mock/v1/tv/{id}/videos` |
-| Mock fixtures  | `app/mocks/fixtures/tvShows.ts`                                                 |
+| What           | Where                                                                                                       |
+| -------------- | ----------------------------------------------------------------------------------------------------------- |
+| Trending TV    | Choose "TV shows" with an empty search box, or open `/?type=tv`                                             |
+| TV search      | Choose "TV shows" and search, or open `/?query=gotham&page=1&type=tv`                                       |
+| TV detail page | `/tv/{id}`, for example `/tv/200004`                                                                        |
+| Mock endpoints | `/api/mock/v1/tv/trending`, `/api/mock/v1/tv/search`, `/api/mock/v1/tv/{id}`, `/api/mock/v1/tv/{id}/videos` |
+| Mock fixtures  | `app/mocks/fixtures/tvShows.ts`                                                                             |
 
 Mock trigger values, so each case below can be seen in the UI:
 
 | Endpoint              | Case                                | Trigger                               |
 | --------------------- | ----------------------------------- | ------------------------------------- |
+| `GET /tv/trending`    | Trending shows                      | No trigger: always 6 shows            |
 | `GET /tv/search`      | Results over several pages          | `gotham` (46 results, 3 pages)        |
 | `GET /tv/search`      | No results                          | `noresults`                           |
 | `GET /tv/search`      | Slow response (about 3 seconds)     | `slow`                                |
@@ -91,7 +93,30 @@ Keeping the two separate means the movie contract stays exactly as it is.
 
 ## 5. Endpoints
 
-### 5.1 `GET /tv/search?query={query}&page={page}`
+### 5.1 `GET /tv/trending`
+
+The TV version of `GET /movies/trending`: this week's trending shows.
+
+Response `200 OK`: an array of TV show objects (section 4), not paged, the same as trending movies.
+Source in TMDB: `GET /trending/tv/week`.
+
+```json
+[
+  {
+    "id": 1396,
+    "name": "Breaking Bad",
+    "overview": "…",
+    "posterPath": "…",
+    "backdropPath": "…",
+    "voteAverage": 8.9,
+    "firstAirDate": "2008-01-20"
+  }
+]
+```
+
+- The path `trending` must not be read as an `id` for `GET /tv/{id}`.
+
+### 5.2 `GET /tv/search?query={query}&page={page}`
 
 The same parameters, paging and empty result as `GET /movies/search`.
 
@@ -114,7 +139,7 @@ Response `200 OK`:
 - Up to **20** results per page.
 - When nothing matches, the response is still `200 OK`, with `"totalPages": 0`, `"totalResults": 0` and `"results": []`.
 
-### 5.2 `GET /tv/{id}`
+### 5.3 `GET /tv/{id}`
 
 Response `200 OK`: a TV show object with these extra fields.
 
@@ -143,7 +168,7 @@ Response `200 OK`: a TV show object with these extra fields.
 }
 ```
 
-### 5.3 `GET /tv/{id}/videos`
+### 5.4 `GET /tv/{id}/videos`
 
 Response `200 OK`: the same video shape as `GET /movies/{id}/videos`.
 It is an empty array when the show has no videos.
@@ -184,19 +209,20 @@ The frontend only embeds videos where `site` is `"YouTube"`, and prefers `type: 
 This is what the prototype already does, so the backend can plan for it:
 
 - All requests are made on the server (Next.js server components), not from the browser.
-- Search responses are cached for **60 seconds**, and details and videos for **1 hour**.
+- Trending is not cached. Search responses are cached for **60 seconds**, and details and videos for **1 hour**.
+- With "TV shows" chosen and no search, the home page shows trending TV.
 - A `404` from `/tv/{id}` shows the "TV show not found" page.
 - Any other error shows the error page with a "Try again" button.
 - If `page` is higher than `totalPages`, the frontend moves the user to the last page.
 
 ## 8. Acceptance criteria
 
-- [ ] `GET /tv/search`, `GET /tv/{id}` and `GET /tv/{id}/videos` return the shapes in sections 4 and 5.
+- [ ] `GET /tv/trending`, `GET /tv/search`, `GET /tv/{id}` and `GET /tv/{id}/videos` return the shapes in sections 4 and 5.
 - [ ] All nullable fields return `null` (not `""` or a missing key) when TMDB has no value.
 - [ ] Validation and error responses match section 6, in `application/problem+json`.
 - [ ] Search returns at most 20 results per page, and `200` with empty results when nothing matches.
 - [ ] The movie endpoints and the movie object are unchanged.
-- [ ] With `NEXT_PUBLIC_API_BASE_URL` pointing at the backend and `NEXT_PUBLIC_ENABLE_TV_PROTOTYPE=true`, TV search, paging, the detail page and the trailer work in the app.
+- [ ] With `NEXT_PUBLIC_API_BASE_URL` pointing at the backend and `NEXT_PUBLIC_ENABLE_TV_PROTOTYPE=true`, trending TV, TV search, paging, the detail page and the trailer work in the app.
 
 ## 9. Open questions
 

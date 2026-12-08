@@ -56,8 +56,8 @@ export default async function HomePage({ searchParams }: HomePageParams) {
             )}
           </Suspense>
         ) : (
-          <Suspense fallback={<MovieGridSkeleton />}>
-            <TrendingResults />
+          <Suspense key={type} fallback={<MovieGridSkeleton />}>
+            <TrendingResults type={type} />
           </Suspense>
         )}
       </div>

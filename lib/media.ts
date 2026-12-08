@@ -1,5 +1,6 @@
 import { VALID_NUMBER_REGEX } from "~/lib/constants";
-import type { Video } from "~/types/movie";
+import type { Movie, Video } from "~/types/movie";
+import type { TvShow } from "~/types/tv";
 
 export function parseId(rawId: string): number | null {
   if (!VALID_NUMBER_REGEX.test(rawId)) {
@@ -44,4 +45,17 @@ export const RATING_LABEL = "Rating";
 
 export function ratingText(voteAverage: number): string {
   return `${voteAverage.toFixed(1)} out of 10`;
+}
+
+// The card and grid expect a movie, so a show is mapped to the same shape.
+export function tvShowToCardItem(show: TvShow): Movie {
+  return {
+    id: show.id,
+    title: show.name,
+    overview: show.overview,
+    posterPath: show.posterPath,
+    backdropPath: show.backdropPath,
+    voteAverage: show.voteAverage,
+    releaseDate: show.firstAirDate,
+  };
 }

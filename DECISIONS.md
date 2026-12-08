@@ -98,6 +98,7 @@ A TV feature that is always on would break against the real API.
 - **The type choice is a native** `<select>`. It gets keyboard and screen-reader support from the browser.
 - `type=tv` is added to the URL only when TV is chosen. Movies stay the default, so existing URLs keep their meaning.
 - Changing the type filters straight away, without pressing Search. Clearing a TV search keeps `type=tv`.
+- With TV chosen and no search, the home page shows trending TV (`GET /tv/trending`, also in the spec), so the list matches the choice.
 
 ### 2.9 Shared components for movies and TV
 

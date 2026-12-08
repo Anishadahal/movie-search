@@ -29,16 +29,19 @@ After each step I ran `pnpm lint`, `pnpm typecheck` and `pnpm test`, and checked
 - **Why:** search results can be shared, bookmarked and refreshed, and the Back button works without extra code. The page can read everything it needs on the server.
 - **Trade-off:** every search or page change is a navigation. That is fine here, because the server renders the results anyway.
 - **Details:** a `page` outside 1–500 in the URL is treated as page 1. A page above the last page redirects to the last page.
+- **Clearing** the search box (×, Esc or deleting the text) updates the URL straight away and shows the trending list, without pressing Search.
+- **While the next page loads,** the search form is locked and the results are dimmed, so the click shows at once and nothing typed is lost on a slow network.
 
 ### 2.2 Server components by default
 
-The home page, search results, trending list, pagination and detail pages are server components. Only three components run in the browser:
+The home page, search results, trending list, pagination and detail pages are server components. Only these small components run in the browser:
 
-| Client component | Why it needs the browser                                       |
-| ---------------- | -------------------------------------------------------------- |
-| `SearchBar`      | It holds the input value and navigates with the router.        |
-| `ResultsHeading` | It moves keyboard focus to the results heading after a search. |
-| `app/error.tsx`  | Next.js requires error boundaries to be client components.     |
+| Client component | Why it needs the browser                                                                                         |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `SearchBar`      | It holds the input value and navigates with the router.                                                          |
+| `FocusHeading`   | It moves keyboard focus to the new heading after a page change.                                                  |
+| `BackLink`       | The detail page's back link goes back in history to the search results, or home if the page was opened directly. |
+| `app/error.tsx`  | Next.js requires error boundaries to be client components.                                                       |
 
 - **Why:** the HTML arrives with the data in it, API calls stay on the server (`lib/api.ts` is `server-only`), and less JavaScript is sent to the browser.
 - **Trade-off:** focus management needs a small client component, because the server cannot move focus.
@@ -94,6 +97,7 @@ A TV feature that is always on would break against the real API.
 - [docs/TV_API_PROPOSAL.md](docs/TV_API_PROPOSAL.md) is a requirements spec for the backend: shapes, TMDB field mapping, errors, acceptance criteria and open questions. When the backend ships it, switching the flag on is the only frontend change.
 - **The type choice is a native** `<select>`. It gets keyboard and screen-reader support from the browser.
 - `type=tv` is added to the URL only when TV is chosen. Movies stay the default, so existing URLs keep their meaning.
+- Changing the type filters straight away, without pressing Search. Clearing a TV search keeps `type=tv`.
 
 ### 2.9 Shared components for movies and TV
 
@@ -119,17 +123,18 @@ Removing the TV prototype still only means deleting the TV routes, `TvSearchResu
 
 ## 4. Accessibility
 
-| Area                 | What was done                                                                                                                                                                                                                    |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Search form          | `role="search"` with a label, and a label on the input. The input is `type="search"`, so Esc clears it.                                                                                                                          |
-| Focus after search   | Focus moves to the results heading after a search or a page change, so keyboard and screen-reader users land on the results. It only moves when focus was lost (on the page body), so it never takes focus from another element. |
-| Focus after clearing | Clearing the search returns to the trending list with focus back in the search box.                                                                                                                                              |
-| Results count        | The heading's accessible name includes the count, for example "Search results for "batman", 51 results found". The visible count is hidden from screen readers, so it is not read twice.                                         |
-| Visible focus        | Every link, button, the dropdown and each movie card has a visible focus ring in the brand colour. The card shows the ring around the whole card when its link has keyboard focus.                                               |
-| Movie cards          | The title is the link, stretched over the whole card, so each card is one tab stop with a clear name.                                                                                                                            |
-| Images and ratings   | Posters are decorative (`alt=""`). The rating is read as "Rated 7.2 out of 10" instead of "star 7.2".                                                                                                                            |
-| Loading              | Skeletons have `role="status"` with "Loading…" text for screen readers, and animate only when the user allows motion (`motion-safe`).                                                                                            |
-| Detail page          | The page title changes per movie, genres are a labelled list, and the trailer iframe has a title.                                                                                                                                |
+| Area                      | What was done                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Search form               | `role="search"` with a label, and a label on the input. The input is `type="search"`, so Esc clears it.                                                                                                                                                                                                                                                                                                                 |
+| Focus after a page change | Focus moves to the new heading after a search, a page change, opening a movie, an error or a not-found page, so keyboard and screen-reader users land on the new content. It only moves when focus was lost (on the page body), so it never takes focus from another element.                                                                                                                                           |
+| Focus after clearing      | Clearing the search returns to the trending list with focus back in the search box.                                                                                                                                                                                                                                                                                                                                     |
+| Pagination                | The links are read as "Previous page" and "Next page".                                                                                                                                                                                                                                                                                                                                                                  |
+| Results count             | The heading's accessible name includes the count, for example "Search results for "batman", 51 results found". The visible count is hidden from screen readers, so it is not read twice.                                                                                                                                                                                                                                |
+| Visible focus             | Every link, button, the dropdown and each movie card has a visible focus ring in the brand colour. The card shows the ring around the whole card when its link has keyboard focus.                                                                                                                                                                                                                                      |
+| Movie cards               | The title is the link, stretched over the whole card, so each card is one tab stop. The link is read with the year and rating ("Batman, 1989, rated 7.2 out of 10"); the visible copies are hidden from screen readers so nothing is read twice.                                                                                                                                                                        |
+| Posters and ratings       | Posters have alt text ("Poster for Batman"). A missing poster is read as "No poster available for Batman". The rating is read as "Rated 7.2 out of 10" instead of "star 7.2".                                                                                                                                                                                                                                           |
+| Loading                   | Skeletons have `role="status"` with "Loading…" text for screen readers, and animate only when the user allows motion (`motion-safe`). While the next page loads, screen readers hear "Loading results…".                                                                                                                                                                                                                |
+| Detail page               | The page title changes per movie. The facts are a description list with hidden labels ("Release year 1989, Runtime 2h 6m"), genres are a labelled list, and the trailer iframe has a title. "Back to movies" goes back to the search results, with the same query, page and scroll position. If the movie was opened directly (new tab, pasted URL, a link from another site), it goes home instead of leaving the app. |
 
 Lessons from testing with VoiceOver, which shaped the code:
 

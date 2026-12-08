@@ -66,7 +66,11 @@ export function MediaDetails({
               {title}
             </FocusHeading>
 
-            {tagline && <p className="text-sm text-muted italic">{tagline}</p>}
+            {tagline && (
+              <p aria-label={tagline} className="text-sm text-muted italic">
+                {tagline}
+              </p>
+            )}
           </div>
 
           <dl className="flex flex-wrap items-center gap-3 text-sm text-muted">
@@ -99,6 +103,7 @@ export function MediaDetails({
               {genres.map((genre) => (
                 <li
                   key={genre}
+                  aria-label={genre}
                   className="rounded-full border border-border px-3 py-1 text-xs text-foreground"
                 >
                   {genre}
@@ -107,7 +112,10 @@ export function MediaDetails({
             </ul>
           )}
 
-          <p className="max-w-prose text-sm text-foreground">
+          <p
+            aria-label={overview ?? "No overview available."}
+            className="max-w-prose text-sm text-foreground"
+          >
             {overview ?? "No overview available."}
           </p>
         </div>
@@ -129,7 +137,9 @@ export function MediaDetails({
             />
           </div>
         ) : (
-          <p className="text-sm text-muted">No trailer available.</p>
+          <p aria-label="No trailer available" className="text-sm text-muted">
+            No trailer available.
+          </p>
         )}
       </section>
     </main>

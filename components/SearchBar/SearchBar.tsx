@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, useTransition } from "react";
 import { cn } from "~/lib/cn";
 import { TV_PROTOTYPE_ENABLED } from "~/lib/constants";
+import { userHasInteracted } from "~/lib/userInteraction";
 
 export type SearchType = "movie" | "tv";
 
@@ -58,7 +59,11 @@ export function SearchBar({
 
   useEffect(() => {
     // Restore focus to searchbox after remount on clear.
-    if (!defaultQuery && document.activeElement === document.body) {
+    if (
+      !defaultQuery &&
+      userHasInteracted() &&
+      document.activeElement === document.body
+    ) {
       inputRef.current?.focus();
     }
   }, [defaultQuery]);

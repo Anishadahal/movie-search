@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-
 import { cn } from "~/lib/cn";
+import { userHasInteracted } from "~/lib/userInteraction";
 
 interface FocusHeadingProps {
   as?: "h1" | "h2";
@@ -24,8 +24,8 @@ export function FocusHeading({
   useEffect(() => {
     // A page change removes the link or input that had focus, so focus falls
     // back to <body>. Only then move it here, so we never take focus away
-    // from something the user is using.
-    if (document.activeElement === document.body) {
+    // from something the user is using. Never on a fresh page load.
+    if (userHasInteracted() && document.activeElement === document.body) {
       headingRef.current?.focus();
     }
   }, []);

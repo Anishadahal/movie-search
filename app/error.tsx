@@ -10,6 +10,7 @@ export default function Error({
 }) {
   return (
     <main className="mx-auto flex max-w-6xl flex-col items-start gap-4 px-4 py-10">
+      <title>Something went wrong | Movie Search Case</title>
       <FocusHeading as="h1" className="text-2xl font-semibold text-foreground">
         Something went wrong
       </FocusHeading>

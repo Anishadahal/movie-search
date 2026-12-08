@@ -55,7 +55,7 @@ The URL (`?query=…&page=…`) holds the search state, so links, the Back butto
 Adding search-as-you-type would change the base UI and send a request for each pause in typing.
 - **TV search is a prototype, off by default.** The API contract only has movie endpoints, and the README says not to change it.
 So the TV feature works only against the mock, behind `NEXT_PUBLIC_ENABLE_TV_PROTOTYPE`.
-With the flag off (the default), the app only uses the movie contract and the UI is unchanged.
+With the flag off (the default), the app only uses the movie contract, the UI is unchanged, and every `/tv/...` URL shows "Page not found".
 The endpoints the backend would need are specified in [docs/TV_API_PROPOSAL.md](docs/TV_API_PROPOSAL.md).
 
 ### Mock API
@@ -100,7 +100,7 @@ Search results are cached for 60 seconds, so searching `slow` again within a min
 - `noresults` shows "No movies match that search."
 - **The** `400` **cases** are reachable through the API directly. The app never sends them: an empty search returns to the trending list, and a `page` outside 1–500 in the URL (for example `page=0` or `page=abc`) redirects to page 1.
 A page above the last page (for example `/?query=batman&page=9`) moves to the last page.
-- `/movies/999999` and `/movies/abc` show the "Movie not found" page.
+- `/movies/999999` and `/movies/abc` show the "Movie not found" page. Any other unknown URL, for example `/foo`, shows "Page not found".
 
 Two behaviours the contract does not define, which the mock assumes:
 

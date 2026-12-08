@@ -44,6 +44,7 @@ The home page, search results, trending list, pagination and detail pages are se
 | `app/error.tsx`  | Next.js requires error boundaries to be client components.                                                       |
 
 - **Why:** the HTML arrives with the data in it, API calls stay on the server (`lib/api.ts` is `server-only`), and less JavaScript is sent to the browser.
+- **Posters:** only the first card's poster loads straight away with high priority, because it is usually the largest image when the page opens (LCP). The others load lazily as they scroll into view.
 - **Trade-off:** focus management needs a small client component, because the server cannot move focus.
 
 ### 2.3 Loading and error states follow the trending section
@@ -93,7 +94,7 @@ The contract has no TV endpoints, and the README says not to change it and that 
 A TV feature that is always on would break against the real API.
 
 - The TV prototype works against the mock only, behind `NEXT_PUBLIC_ENABLE_TV_PROTOTYPE`, which is **off by default**.
-- With the flag off, the app uses only the movie contract and the UI is the same as the base repo.
+- With the flag off, the app uses only the movie contract and the UI is the same as the base repo. `app/tv/layout.tsx` makes every `/tv/...` URL show the app's "Page not found" page.
 - [docs/TV_API_PROPOSAL.md](docs/TV_API_PROPOSAL.md) is a requirements spec for the backend: shapes, TMDB field mapping, errors, acceptance criteria and open questions. When the backend ships it, switching the flag on is the only frontend change.
 - **The type choice is a native** `<select>`. It gets keyboard and screen-reader support from the browser.
 - `type=tv` is added to the URL only when TV is chosen. Movies stay the default, so existing URLs keep their meaning.

@@ -40,11 +40,7 @@ export default async function HomePage({ searchParams }: HomePageParams) {
           Movie Search Case
         </h1>
 
-        <SearchBar
-          key={`${type}-${query}`}
-          defaultQuery={query}
-          defaultType={type}
-        />
+        <SearchBar key={query} defaultQuery={query} defaultType={type} />
       </header>
 
       <div className="transition-opacity group-has-[form[aria-busy=true]]:opacity-40">

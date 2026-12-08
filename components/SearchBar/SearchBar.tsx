@@ -7,6 +7,24 @@ import { TV_PROTOTYPE_ENABLED } from "~/lib/constants";
 
 export type SearchType = "movie" | "tv";
 
+// Build home page URL for search
+function searchUrl(query: string, type: SearchType) {
+  const params = new URLSearchParams();
+
+  if (query) {
+    params.set("query", query);
+    params.set("page", "1");
+  }
+
+  if (type === "tv") {
+    params.set("type", type);
+  }
+
+  const search = params.toString();
+
+  return search ? `/?${search}` : "/";
+}
+
 interface SearchBarProps {
   defaultQuery?: string;
   defaultType?: SearchType;
@@ -19,6 +37,13 @@ export function SearchBar({
   const [query, setQuery] = useState(defaultQuery);
   const [type, setType] = useState<SearchType>(defaultType);
   const [isTransitioning, startTransition] = useTransition();
+
+  // Keep the dropdown in step with the URL
+  const [urlType, setUrlType] = useState(defaultType);
+  if (defaultType !== urlType) {
+    setUrlType(defaultType);
+    setType(defaultType);
+  }
 
   const inputId = useId();
   const typeId = useId();
@@ -44,7 +69,7 @@ export function SearchBar({
     setQuery(value);
 
     if (!value && defaultQuery) {
-      navigate("/");
+      navigate(searchUrl("", type));
     }
   }
 
@@ -53,20 +78,14 @@ export function SearchBar({
 
     if (isTransitioning) return;
 
-    const trimmedQuery = query.trim();
+    navigate(searchUrl(query.trim(), type));
+  }
 
-    if (!trimmedQuery) {
-      navigate("/");
-      return;
-    }
+  function handleTypeChange(event: React.ChangeEvent<HTMLSelectElement>) {
+    const nextType = event.target.value as SearchType;
 
-    const params = new URLSearchParams({
-      query: trimmedQuery,
-      page: "1",
-      ...(type === "tv" && { type }),
-    });
-
-    navigate(`/?${params.toString()}`);
+    setType(nextType);
+    navigate(searchUrl(query.trim(), nextType));
   }
 
   return (
@@ -89,7 +108,7 @@ export function SearchBar({
           <select
             id={typeId}
             value={type}
-            onChange={(event) => setType(event.target.value as SearchType)}
+            onChange={handleTypeChange}
             className="mr-1 shrink-0 rounded-md border border-border bg-surface px-2 py-2 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
           >
             <option value="movie">Movies</option>

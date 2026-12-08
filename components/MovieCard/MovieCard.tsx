@@ -22,12 +22,14 @@ export interface MovieCardProps {
   movie: Movie;
   hrefPrefix?: string;
   yearLabel?: string;
+  priority?: boolean;
 }
 
 export function MovieCard({
   movie,
   hrefPrefix = "/movies",
   yearLabel = RELEASE_YEAR_LABEL,
+  priority = false,
 }: MovieCardProps) {
   const year = movie.releaseDate ? movie.releaseDate.slice(0, 4) : null;
   // Read with the title when the link gets focus, because the visible year and
@@ -44,8 +46,8 @@ export function MovieCard({
             fill
             sizes="(min-width: 1024px) 200px, 45vw"
             className="object-cover"
-            loading="eager"
-            fetchPriority="high"
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : "auto"}
           />
         ) : (
           <div

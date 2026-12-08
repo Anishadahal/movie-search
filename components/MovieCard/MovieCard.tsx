@@ -44,6 +44,8 @@ export function MovieCard({
             fill
             sizes="(min-width: 1024px) 200px, 45vw"
             className="object-cover"
+            loading="eager"
+            fetchPriority="high"
           />
         ) : (
           <div

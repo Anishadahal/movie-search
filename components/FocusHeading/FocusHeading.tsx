@@ -35,7 +35,6 @@ export function FocusHeading({
       ref={headingRef}
       tabIndex={-1}
       aria-label={label}
-      aria-labelledby={label}
       className={cn(className, "focus:outline-none")}
     >
       {children}

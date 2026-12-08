@@ -14,6 +14,7 @@ interface ResultsSectionProps {
   headingText: string;
   emptyMessage: string;
   hrefPrefix?: string;
+  yearLabel?: string;
   type?: "tv";
 }
 
@@ -27,6 +28,7 @@ export function ResultsSection({
   headingText,
   emptyMessage,
   hrefPrefix,
+  yearLabel,
   type,
 }: ResultsSectionProps) {
   if (totalPages > 0 && page > totalPages) {
@@ -58,6 +60,7 @@ export function ResultsSection({
         movies={results}
         emptyMessage={emptyMessage}
         hrefPrefix={hrefPrefix}
+        yearLabel={yearLabel}
       />
 
       {results.length > 0 && (

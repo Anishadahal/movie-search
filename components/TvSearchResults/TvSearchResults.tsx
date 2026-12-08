@@ -1,5 +1,6 @@
 import { ResultsSection } from "~/components/SearchResults/ResultsSection";
 import { searchTv } from "~/lib/api";
+import { FIRST_AIRED_LABEL } from "~/lib/media";
 import type { Movie } from "~/types/movie";
 import type { TvShow } from "~/types/tv";
 
@@ -34,6 +35,7 @@ export async function TvSearchResults({ query, page }: TvSearchResultsProps) {
       headingText={`TV results for "${query}"`}
       emptyMessage="No TV shows match that search."
       hrefPrefix="/tv"
+      yearLabel={FIRST_AIRED_LABEL}
       type="tv"
     />
   );

@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { tv } from "tailwind-variants";
-
 import { Rating } from "~/components/Rating";
+import { RATING_LABEL, RELEASE_YEAR_LABEL, ratingText } from "~/lib/media";
 import type { Movie } from "~/types/movie";
 
 const card = tv({
@@ -21,13 +21,18 @@ const { base, posterWrapper, body, title, meta, link } = card();
 export interface MovieCardProps {
   movie: Movie;
   hrefPrefix?: string;
+  yearLabel?: string;
 }
 
-export function MovieCard({ movie, hrefPrefix = "/movies" }: MovieCardProps) {
+export function MovieCard({
+  movie,
+  hrefPrefix = "/movies",
+  yearLabel = RELEASE_YEAR_LABEL,
+}: MovieCardProps) {
   const year = movie.releaseDate ? movie.releaseDate.slice(0, 4) : null;
   // Read with the title when the link gets focus, because the visible year and
   // rating are outside the link.
-  const linkDetails = `${year ? `, ${year}` : ""}, rated ${movie.voteAverage.toFixed(1)} out of 10`;
+  const linkDetails = `${year ? `, ${yearLabel} ${year}` : ""}, ${RATING_LABEL} ${ratingText(movie.voteAverage)}`;
 
   return (
     <article className={base()}>

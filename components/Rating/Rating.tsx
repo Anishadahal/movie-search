@@ -1,3 +1,5 @@
+import { ratingText } from "~/lib/media";
+
 interface RatingProps {
   value: number;
 }
@@ -8,7 +10,7 @@ export function Rating({ value }: RatingProps) {
   return (
     <span>
       <span aria-hidden="true">★ {rating}</span>
-      <span className="sr-only">Rated {rating} out of 10</span>
+      <span className="sr-only">{ratingText(value)}</span>
     </span>
   );
 }

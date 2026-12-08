@@ -36,3 +36,12 @@ export function formatRuntime(minutes: number | null): string | null {
 
   return rest === 0 ? `${hours}h` : `${hours}h ${rest}m`;
 }
+
+// Screen-reader labels shared by the cards and the detail pages
+export const RELEASE_YEAR_LABEL = "Release year";
+export const FIRST_AIRED_LABEL = "First aired";
+export const RATING_LABEL = "Rating";
+
+export function ratingText(voteAverage: number): string {
+  return `${voteAverage.toFixed(1)} out of 10`;
+}

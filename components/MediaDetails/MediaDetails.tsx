@@ -2,6 +2,7 @@ import Image from "next/image";
 import { BackLink } from "~/components/BackLink";
 import { FocusHeading } from "~/components/FocusHeading";
 import { Rating } from "~/components/Rating";
+import { RATING_LABEL } from "~/lib/media";
 import type { Video } from "~/types/movie";
 
 interface MediaDetailsProps {
@@ -79,7 +80,7 @@ export function MediaDetails({
                 ),
             )}
             <div>
-              <dt className="sr-only">Rating</dt>
+              <dt className="sr-only">{RATING_LABEL}</dt>
               <dd>
                 <Rating value={voteAverage} />
               </dd>

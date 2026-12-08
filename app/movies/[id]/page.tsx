@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import { MediaDetails } from "~/components/MediaDetails";
 import { getMovieDetails, getMovieVideos } from "~/lib/api";
 import { loadOrNotFound, loadVideos } from "~/lib/loadDetails";
-import { formatRuntime, parseId, pickTrailer } from "~/lib/media";
+import {
+  RELEASE_YEAR_LABEL,
+  formatRuntime,
+  parseId,
+  pickTrailer,
+} from "~/lib/media";
 
 interface MoviePageProps {
   params: Promise<{ id: string }>;
@@ -31,7 +36,7 @@ export default async function MoviePage({ params }: MoviePageProps) {
       tagline={movie.tagline}
       meta={[
         {
-          label: "Release year",
+          label: RELEASE_YEAR_LABEL,
           value: movie.releaseDate?.slice(0, 4) ?? null,
         },
         { label: "Runtime", value: formatRuntime(movie.runtime) },

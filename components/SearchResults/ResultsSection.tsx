@@ -1,10 +1,9 @@
 import { redirect } from "next/navigation";
 
+import { FocusHeading } from "~/components/FocusHeading";
 import { Pagination } from "~/components/Pagination";
 import { TrendingGrid } from "~/components/TrendingGrid";
 import type { Movie } from "~/types/movie";
-
-import { ResultsHeading } from "./ResultsHeading";
 
 interface ResultsSectionProps {
   query: string;
@@ -44,9 +43,12 @@ export function ResultsSection({
 
   return (
     <section className="flex flex-col gap-4">
-      <ResultsHeading label={`${headingText}, ${countText}`}>
+      <FocusHeading
+        label={`${headingText}, ${countText}`}
+        className="text-lg font-medium text-foreground"
+      >
         {headingText}
-      </ResultsHeading>
+      </FocusHeading>
 
       <p aria-hidden="true" className="text-sm text-muted">
         {countText}

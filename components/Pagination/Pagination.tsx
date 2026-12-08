@@ -33,7 +33,11 @@ export function Pagination({ query, page, totalPages, type }: PaginationProps) {
       className="flex items-center justify-center gap-4"
     >
       {page > 1 && (
-        <Link href={getPageUrl(page - 1)} className={linkClass}>
+        <Link
+          href={getPageUrl(page - 1)}
+          aria-label="Previous page"
+          className={linkClass}
+        >
           Previous
         </Link>
       )}
@@ -43,7 +47,11 @@ export function Pagination({ query, page, totalPages, type }: PaginationProps) {
       </span>
 
       {page < totalPages && (
-        <Link href={getPageUrl(page + 1)} className={linkClass}>
+        <Link
+          href={getPageUrl(page + 1)}
+          aria-label="Next page"
+          className={linkClass}
+        >
           Next
         </Link>
       )}

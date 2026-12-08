@@ -25,6 +25,9 @@ export interface MovieCardProps {
 
 export function MovieCard({ movie, hrefPrefix = "/movies" }: MovieCardProps) {
   const year = movie.releaseDate ? movie.releaseDate.slice(0, 4) : null;
+  // Read with the title when the link gets focus, because the visible year and
+  // rating are outside the link.
+  const linkDetails = `${year ? `, ${year}` : ""}, rated ${movie.voteAverage.toFixed(1)} out of 10`;
 
   return (
     <article className={base()}>
@@ -32,17 +35,18 @@ export function MovieCard({ movie, hrefPrefix = "/movies" }: MovieCardProps) {
         {movie.posterPath ? (
           <Image
             src={`https://image.tmdb.org/t/p/w342${movie.posterPath}`}
-            alt=""
+            alt={`Poster for ${movie.title}`}
             fill
             sizes="(min-width: 1024px) 200px, 45vw"
             className="object-cover"
           />
         ) : (
           <div
-            aria-hidden="true"
+            role="img"
+            aria-label={`No poster available for ${movie.title}`}
             className="flex h-full items-center justify-center text-xs text-muted"
           >
-            No poster
+            <span aria-hidden="true">No poster</span>
           </div>
         )}
       </div>
@@ -50,9 +54,10 @@ export function MovieCard({ movie, hrefPrefix = "/movies" }: MovieCardProps) {
         <h3 className={title()}>
           <Link href={`${hrefPrefix}/${movie.id}`} className={link()}>
             {movie.title}
+            <span className="sr-only">{linkDetails}</span>
           </Link>
         </h3>
-        <div className={meta()}>
+        <div aria-hidden="true" className={meta()}>
           {year && <span>{year}</span>}
           <Rating value={movie.voteAverage} />
         </div>

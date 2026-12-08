@@ -5,7 +5,7 @@ export default function TvShowNotFound() {
     <MediaNotFound
       title="TV show not found"
       itemName="TV show"
-      backLabel="Back to home"
+      backLabel="Back to TV shows"
     />
   );
 }

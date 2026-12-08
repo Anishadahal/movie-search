@@ -1,13 +1,13 @@
 import Image from "next/image";
-import Link from "next/link";
-
+import { BackLink } from "~/components/BackLink";
+import { FocusHeading } from "~/components/FocusHeading";
 import { Rating } from "~/components/Rating";
 import type { Video } from "~/types/movie";
 
 interface MediaDetailsProps {
   title: string;
   tagline: string | null;
-  meta: (string | null)[]; // Short facts shown before the rating, e.g. ["1989", "2h 6m"].
+  meta: { label: string; value: string | null }[]; // Short facts shown before the rating
   voteAverage: number;
   genres: string[];
   overview: string | null;
@@ -30,45 +30,61 @@ export function MediaDetails({
 }: MediaDetailsProps) {
   return (
     <main className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10">
-      <Link
-        href="/"
-        className="self-start rounded-md text-sm text-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
-      >
+      <BackLink className="self-start rounded-md text-sm text-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">
         <span aria-hidden="true">← </span>
         {backLabel}
-      </Link>
+      </BackLink>
 
       <div className="flex flex-col gap-6 md:flex-row">
         <div className="relative aspect-2/3 w-48 shrink-0 overflow-hidden rounded-lg border border-border bg-surface md:w-60">
           {posterPath ? (
             <Image
               src={`https://image.tmdb.org/t/p/w342${posterPath}`}
-              alt=""
+              alt={`Poster for ${title}`}
               fill
               sizes="(min-width: 768px) 240px, 192px"
               className="object-cover"
             />
           ) : (
             <div
-              aria-hidden="true"
+              role="img"
+              aria-label={`No poster available for ${title}`}
               className="flex h-full items-center justify-center text-xs text-muted"
             >
-              No poster
+              <span aria-hidden="true">No poster</span>
             </div>
           )}
         </div>
 
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-1">
-            <h1 className="text-2xl font-semibold text-foreground">{title}</h1>
+            <FocusHeading
+              as="h1"
+              className="text-2xl font-semibold text-foreground"
+            >
+              {title}
+            </FocusHeading>
 
             {tagline && <p className="text-sm text-muted italic">{tagline}</p>}
           </div>
 
-          <p className="flex flex-wrap items-center gap-3 text-sm text-muted">
-            {meta.map((item) => item && <span key={item}>{item}</span>)}
-            <Rating value={voteAverage} />
-          </p>
+          <dl className="flex flex-wrap items-center gap-3 text-sm text-muted">
+            {meta.map(
+              ({ label, value }) =>
+                value && (
+                  <div key={label}>
+                    <dt className="sr-only">{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ),
+            )}
+            <div>
+              <dt className="sr-only">Rating</dt>
+              <dd>
+                <Rating value={voteAverage} />
+              </dd>
+            </div>
+          </dl>
 
           {genres.length > 0 && (
             <ul aria-label="Genres" className="flex flex-wrap gap-2">

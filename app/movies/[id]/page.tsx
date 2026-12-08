@@ -30,8 +30,11 @@ export default async function MoviePage({ params }: MoviePageProps) {
       title={movie.title}
       tagline={movie.tagline}
       meta={[
-        movie.releaseDate?.slice(0, 4) ?? null,
-        formatRuntime(movie.runtime),
+        {
+          label: "Release year",
+          value: movie.releaseDate?.slice(0, 4) ?? null,
+        },
+        { label: "Runtime", value: formatRuntime(movie.runtime) },
       ]}
       voteAverage={movie.voteAverage}
       genres={movie.genres}

@@ -35,16 +35,16 @@ export default async function TvShowPage({ params }: TvShowPageProps) {
       title={show.name}
       tagline={show.tagline}
       meta={[
-        formatYears(show),
-        plural(show.numberOfSeasons, "season"),
-        plural(show.numberOfEpisodes, "episode"),
+        { label: "Years aired", value: formatYears(show) },
+        { label: "Seasons", value: plural(show.numberOfSeasons, "season") },
+        { label: "Episodes", value: plural(show.numberOfEpisodes, "episode") },
       ]}
       voteAverage={show.voteAverage}
       genres={show.genres}
       overview={show.overview}
       posterPath={show.posterPath}
       trailer={pickTrailer(videos)}
-      backLabel="Back to home"
+      backLabel="Back to TV shows"
     />
   );
 }
